@@ -373,3 +373,23 @@ Tested live in Docker with an Anthropic key:
 | Ask it to build and switch on an automation with an AI step | Pass: on each new deal, the AI writes a welcome note on it. Created a deal and the note appeared. |
 
 AI fields were not tested. The assistant is called "Marcel" in the chat, Twenty's default name; it can be renamed later.
+
+## 13. Live server (crm.caleto.ai)
+
+Runs on the AWS Lightsail server `caleto-apps` (3.130.29.32, 4 GB, shared with Caleto Track), in `~/caleto-crm`.
+
+| Part | How |
+| --- | --- |
+| Image | Built on the Mac for x86 (`docker buildx build --platform linux/amd64 --target twenty`), copied with `docker save | ssh docker load`. The server is too small to build it. |
+| Containers | server, worker, Postgres 16, Redis. Memory caps 900 + 800 + 256 + 128 MB. |
+| Secrets | `~/caleto-crm/.env` on the server only (mode 600): database password, encryption key, app secret, Anthropic key. |
+| HTTPS | The shared Caddy in `~/proxy`. `crm.caleto.ai` and `*.crm.caleto.ai`; client subdomains get a certificate on first visit (on-demand TLS, only for `<name>.crm.caleto.ai`). |
+| DNS | Route 53: `crm.caleto.ai` and `*.crm.caleto.ai` point to the server. |
+| Workspaces | One per client at `<name>.crm.caleto.ai`. Sign-in at `app.crm.caleto.ai`. Only the server admin (first account) creates workspaces. |
+| Backups | `~/caleto-crm/backup.sh` every night at 3:15 to `~/backups`, kept 14 days. |
+
+Setup lock: until the first admin account exists, Caddy only lets in the owner's IP (`@setup_lock` lines in
+`~/proxy/Caddyfile`). Remove those lines and reload Caddy after the admin account is made.
+
+Update: build the amd64 image on the Mac, `docker save caleto-crm:amd64 | gzip | ssh ubuntu@3.130.29.32 'gunzip | docker load'`,
+then `cd ~/caleto-crm && docker compose up -d`. Startup runs database upgrades first and can take several minutes.
