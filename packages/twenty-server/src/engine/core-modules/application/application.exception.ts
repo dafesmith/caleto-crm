@@ -4,6 +4,7 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { type FlatEntityMapsExceptionContext } from 'src/engine/metadata-modules/flat-entity/exceptions/flat-entity-maps.exception';
 import { CustomException } from 'src/utils/custom-exception';
+import { BRAND } from 'twenty-shared/constants';
 
 export enum ApplicationExceptionCode {
   OBJECT_NOT_FOUND = 'OBJECT_NOT_FOUND',
@@ -77,7 +78,7 @@ const getApplicationExceptionUserFriendlyMessage = (
     case ApplicationExceptionCode.CANNOT_DOWNGRADE_APPLICATION:
       return msg`A higher version of this application is already installed. Downgrading is not allowed.`;
     case ApplicationExceptionCode.SERVER_VERSION_INCOMPATIBLE:
-      return msg`This app requires a newer version of the Twenty server. Please upgrade your server or use a compatible app version.`;
+      return msg`This app requires a newer version of the ${BRAND.productName} server. Please upgrade your server or use a compatible app version.`;
     case ApplicationExceptionCode.WORKSPACE_VERSION_INCOMPATIBLE:
       return msg`This app requires a newer version than this workspace has finished upgrading to. Please try again once the workspace upgrade completes.`;
     case ApplicationExceptionCode.INVALID_APP_ENGINE_REQUIREMENT:

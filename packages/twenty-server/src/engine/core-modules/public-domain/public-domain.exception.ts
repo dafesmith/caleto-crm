@@ -3,6 +3,7 @@ import { msg } from '@lingui/core/macro';
 import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
+import { BRAND } from 'twenty-shared/constants';
 
 export enum PublicDomainExceptionCode {
   PUBLIC_DOMAIN_ALREADY_REGISTERED = 'PUBLIC_DOMAIN_ALREADY_REGISTERED',
@@ -22,7 +23,7 @@ const getPublicDomainExceptionUserFriendlyMessage = (
     case PublicDomainExceptionCode.DOMAIN_ALREADY_REGISTERED_AS_CUSTOM_DOMAIN:
       return msg`This domain is already registered as a custom domain.`;
     case PublicDomainExceptionCode.DOMAIN_USED_BY_INSTANCE:
-      return msg`This domain is used by Twenty itself and cannot be a public domain.`;
+      return msg`This domain is used by ${BRAND.productName} itself and cannot be a public domain.`;
     case PublicDomainExceptionCode.PUBLIC_DOMAIN_NOT_FOUND:
       return msg`Public domain not found.`;
     case PublicDomainExceptionCode.PUBLIC_DOMAIN_NOT_VALIDATED:

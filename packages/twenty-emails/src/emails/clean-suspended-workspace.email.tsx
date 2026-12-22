@@ -1,3 +1,4 @@
+import { BRAND } from 'twenty-shared/constants';
 import { Trans } from '@lingui/react';
 import { BaseEmail } from 'src/components/BaseEmail';
 import { CallToAction } from 'src/components/CallToAction';
@@ -42,11 +43,14 @@ export const CleanSuspendedWorkspaceEmail = ({
         <Trans id="Its data has been removed and can no longer be recovered." />
         <br />
         <br />
-        <Trans id="If you'd ever like to give Twenty another try, you can start a fresh workspace in minutes — we'd love to have you back." />
+        <Trans
+          id="If you'd ever like to give {brandName} another try, you can start a fresh workspace in minutes — we'd love to have you back."
+          values={{ brandName: BRAND.productName }}
+        />
       </MainText>
       <br />
       <CallToAction
-        href="https://app.twenty.com/"
+        href={BRAND.websiteUrl}
         value={i18n._('Start a new workspace')}
       />
       <br />

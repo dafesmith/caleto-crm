@@ -14,7 +14,7 @@ import { WorkspaceManyOrAllFlatEntityMapsCacheService } from 'src/engine/metadat
 import { findFlatEntityByIdInFlatEntityMaps } from 'src/engine/metadata-modules/flat-entity/utils/find-flat-entity-by-id-in-flat-entity-maps.util';
 import { findFlatEntityByUniversalIdentifier } from 'src/engine/metadata-modules/flat-entity/utils/find-flat-entity-by-universal-identifier.util';
 import { type FlatIndexMetadata } from 'src/engine/metadata-modules/flat-index-metadata/types/flat-index-metadata.type';
-import { MAX_CUSTOM_INDEXES_PER_OBJECT } from 'twenty-shared/constants';
+import { BRAND, MAX_CUSTOM_INDEXES_PER_OBJECT } from 'twenty-shared/constants';
 import { type CreateIndexInput } from 'src/engine/metadata-modules/index-metadata/dtos/create-index.input';
 import {
   IndexMetadataException,
@@ -358,7 +358,7 @@ export class IndexMetadataService {
         `Index ${id} is a system index and cannot be deleted`,
         IndexMetadataExceptionCode.CANNOT_DELETE_SYSTEM_INDEX,
         {
-          userFriendlyMessage: msg`System indexes are required for Twenty to work and cannot be deleted.`,
+          userFriendlyMessage: msg`System indexes are required for ${BRAND.productName} to work and cannot be deleted.`,
         },
       );
     }

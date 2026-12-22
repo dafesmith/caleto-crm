@@ -483,11 +483,13 @@ export class UserSessionService {
     workspaceId,
     reason,
     exceptSessionId,
+    isWorkspaceAgnosticOnly = false,
   }: {
     userId: string;
     workspaceId?: string;
     reason: UserSessionRevokedReason;
     exceptSessionId?: string;
+    isWorkspaceAgnosticOnly?: boolean;
   }): Promise<number> {
     // Narrows but does not close the race: a sign-in committing after this snapshot survives.
     const revokingQuery = this.userSessionRepository
@@ -503,6 +505,10 @@ export class UserSessionService {
 
     if (isDefined(exceptSessionId)) {
       revokingQuery.andWhere('"id" != :exceptSessionId', { exceptSessionId });
+    }
+
+    if (isWorkspaceAgnosticOnly) {
+      revokingQuery.andWhere('"workspaceId" IS NULL');
     }
 
     const { raw } = await revokingQuery
@@ -541,10 +547,21 @@ export class UserSessionService {
   }): Promise<void> {
     try {
       if (isNonEmptyString(sessionToken)) {
-        await this.revokeSessionByToken(
-          sessionToken,
-          UserSessionRevokedReason.UserSignOut,
-        );
+        const session = await this.findSessionByToken(sessionToken);
+
+        if (isDefined(session)) {
+          await this.revokeSessionEntity(
+            session,
+            UserSessionRevokedReason.UserSignOut,
+          );
+
+          // The sign-in domain keeps its own workspace-agnostic session, which would sign the browser straight back in.
+          await this.revokeAllSessionsForUser({
+            userId: session.userId,
+            isWorkspaceAgnosticOnly: true,
+            reason: UserSessionRevokedReason.UserSignOut,
+          });
+        }
       }
     } finally {
       if (isNonEmptyString(refreshToken)) {

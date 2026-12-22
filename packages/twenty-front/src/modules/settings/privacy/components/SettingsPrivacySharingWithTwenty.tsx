@@ -10,6 +10,7 @@ import { useIsTwentyCloud } from '@/settings/privacy/hooks/useIsTwentyCloud';
 import { useUpdateWorkspaceAiDataPolicyField } from '@/settings/privacy/hooks/useUpdateWorkspaceAiDataPolicyField';
 import { ImpersonationSwitch } from '@/settings/workspace/components/ImpersonationSwitch';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
+import { BRAND } from 'twenty-shared/constants';
 
 export const SettingsPrivacySharingWithTwenty = () => {
   const { t } = useLingui();
@@ -21,8 +22,8 @@ export const SettingsPrivacySharingWithTwenty = () => {
   return (
     <Section.Root>
       <Section.Header
-        title={t`Sharing with Twenty`}
-        description={t`Choose what Twenty can access to support you and improve the product.`}
+        title={t`Sharing with ${BRAND.name}`}
+        description={t`Choose what ${BRAND.name} can access to support you and improve the product.`}
       />
       <Card.Root>
         <ImpersonationSwitch divider={isTwentyCloud} />

@@ -1,3 +1,4 @@
+import { BRAND } from 'twenty-shared/constants';
 import { Trans } from '@lingui/react';
 import { BaseEmail } from 'src/components/BaseEmail';
 import { CallToAction } from 'src/components/CallToAction';
@@ -60,7 +61,10 @@ export const BillingTrialConvertingEmail = ({
         )}
         <br />
         <br />
-        <Trans id="If Twenty is working for you, you're all set — there's nothing to do. If it's not the right fit, you can cancel in one click before then and you won't be charged." />
+        <Trans
+          id="If {brandName} is working for you, you're all set — there's nothing to do. If it's not the right fit, you can cancel in one click before then and you won't be charged."
+          values={{ brandName: BRAND.productName }}
+        />
       </MainText>
       <br />
       <CallToAction href={link} value={i18n._('Manage subscription')} />
