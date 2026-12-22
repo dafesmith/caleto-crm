@@ -550,12 +550,18 @@ export class UserSessionService {
         const session = await this.findSessionByToken(sessionToken);
 
         if (isDefined(session)) {
-          await this.revokeSessionEntity(
+          const wasActive = this.isSessionActive(session);
+          const wasRevoked = await this.revokeSessionEntity(
             session,
             UserSessionRevokedReason.UserSignOut,
           );
 
           // The sign-in domain keeps its own workspace-agnostic session, which would sign the browser straight back in.
+          // Impersonation sessions are skipped so ending one never signs out the impersonated user.
+          if (!wasActive || !wasRevoked || session.isImpersonating) {
+            return;
+          }
+
           await this.revokeAllSessionsForUser({
             userId: session.userId,
             isWorkspaceAgnosticOnly: true,
