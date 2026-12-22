@@ -200,7 +200,7 @@ up on their own, set `IS_WORKSPACE_CREATION_LIMITED_TO_SERVER_ADMINS=false` (not
 | Phone size (24 to 26) | Pass, with one Twenty quirk: the small header buttons overlap for a moment while the page loads. |
 | AI settings page (27) | Pass, after renaming the MCP server from "twenty" to "caleto-crm". |
 | Google login | Not tested: it needs a Google client, which only the owner can create (section 10). With no Google settings the button is hidden and email and password work. |
-| AI chat | Not tested: the key could not be read in this session (section 12). |
+| AI chat | Pass, tested later with a key (section 12). |
 
 Fixed during testing:
 - Grey Twenty logo on the workspace, profile, import and app-connection screens: now the Caleto mark.
@@ -363,6 +363,13 @@ Settings → Admin Panel → AI to pick default models. Each workspace's members
 "AI agent" steps to workflows. Cost goes to Caleto's Anthropic account, so set a monthly spend limit in the
 Anthropic console.
 
-Not tested live tonight: the key file could not be read in this session (the sandbox blocked reading it), so the
-AI calls were not run. Everything else (login, records, pipeline, isolation) was tested; see section 6.
-The Settings > AI page loads without a key.
+Tested live in Docker with an Anthropic key:
+
+| Test | Result |
+| --- | --- |
+| Settings > AI > Models | Lists the model levels (Extra Fast to Extra Smart). |
+| Ask the AI chat which deals are in Screening and their total | Pass: correct 2 deals, $105,000. |
+| Ask it to create a deal for a company and add a task | Pass: deal and task saved and linked (checked in the database). |
+| Ask it to build and switch on an automation with an AI step | Pass: on each new deal, the AI writes a welcome note on it. Created a deal and the note appeared. |
+
+AI fields were not tested. The assistant is called "Marcel" in the chat, Twenty's default name; it can be renamed later.
