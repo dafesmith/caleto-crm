@@ -160,14 +160,31 @@ publish it, so a server only has to download it.
 ## 6. Test results (screenshots in `caleto-shots/`)
 
 Run directly on this Mac (Postgres, Redis, server, worker and web app), not in Docker: Docker Desktop had
-stopped after the disk filled and would not answer. The Docker setup in section 5 was not tested: after restarting Docker Desktop twice, it still could not download
+stopped after the disk filled and would not answer. Docker was tested later (see "Third try" below). First try: after restarting Docker Desktop twice, it still could not download
 base images (pulls hung while the Mac itself reached Docker Hub fine). Port 3000 on this Mac is also taken by
 another project, so a local Docker run here needs another port (for example `3200:3000`).
 
 Second try (next day): the image built, but it was the wrong one. The Dockerfile holds several images and,
 without naming one, Docker builds the last: an all-in-one demo image that ignores our database and fails at
-startup. Fixed: `docker-compose.caleto.yml` now builds `target: twenty`, the production server. The rebuild
-was not run because the build needs about 12 GB of free disk and this Mac had 11 GB.
+startup. Fixed: `docker-compose.caleto.yml` now builds `target: twenty`, the production server.
+
+Third try: Docker works. With disk space freed, the production image built (1.8 GB image; the build needs
+about 12 GB free while it runs). Database, Redis, server and worker all came up healthy on port 3200.
+Screenshots in `caleto-shots/docker/`:
+
+| Step | Result |
+| --- | --- |
+| Welcome, sign-up, workspace "Caleto" (01 to 03) | Pass. Branded, white with orange. |
+| Company, person, deal (04 to 06) | Pass. Linked to each other; caleto.com example text. |
+| Move deal New to Meeting (07) | Pass. Column totals update. |
+| Task and note on the deal (08, 09) | Pass. Saved and checked in the database. |
+| Agency user accepts invite (10, 11) | Pass. Joins "Caleto" and sees the pipeline. |
+| Stranger signs up to make a workspace (12) | Blocked: "New workspace setup is disabled". This is the safe default: only the server admin (the first account, Caleto) can create workspaces. |
+| Caleto creates workspace "Agency Two" (13) | Pass. Own address `agency-two.localhost`, own data; Agency One and the deal are not visible. |
+| Phone size (14) | Pass. |
+
+So in Docker, Caleto creates each agency's workspace and invites the agency's people. To let agencies sign
+up on their own, set `IS_WORKSPACE_CREATION_LIMITED_TO_SERVER_ADMINS=false` (not recommended).
 
 | Step | Result |
 | --- | --- |
