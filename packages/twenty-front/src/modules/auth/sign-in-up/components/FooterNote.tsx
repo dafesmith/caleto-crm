@@ -1,10 +1,10 @@
 import { styled } from '@linaria/react';
-import { Trans, useLingui } from '@lingui/react/macro';
+import { Trans } from '@lingui/react/macro';
 
 import { useWorkspaceBypass } from '@/auth/sign-in-up/hooks/useWorkspaceBypass';
-import { getTwentyWebsiteUrl } from '@/auth/utils/getTwentyWebsiteUrl';
 import { useIsCurrentLocationOnAWorkspace } from '@/domain-manager/hooks/useIsCurrentLocationOnAWorkspace';
 import { ONBOARDING_CONTENT_BLOCK_WIDTH } from '@/onboarding/constants/OnboardingContentBlockWidth';
+import { BRAND } from 'twenty-shared/constants';
 import { themeCssVariables } from 'twenty-ui/theme';
 
 const StyledCopyContainer = styled.div`
@@ -59,7 +59,7 @@ const StyledSeparator = styled.span`
 
 export const FooterNote = () => {
   const { isOnAWorkspace } = useIsCurrentLocationOnAWorkspace();
-  const { i18n } = useLingui();
+  const brandName = BRAND.name;
 
   const { shouldOfferBypass, shouldUseBypass, enableBypass } =
     useWorkspaceBypass();
@@ -68,9 +68,9 @@ export const FooterNote = () => {
     return (
       <StyledCopyContainer>
         <Trans>
-          By using Twenty, you agree to the{' '}
+          By using {brandName}, you agree to the{' '}
           <a
-            href={getTwentyWebsiteUrl(i18n.locale, 'terms')}
+            href={BRAND.termsUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -78,7 +78,7 @@ export const FooterNote = () => {
           </a>{' '}
           and{' '}
           <a
-            href={getTwentyWebsiteUrl(i18n.locale, 'privacy-policy')}
+            href={BRAND.privacyPolicyUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -101,7 +101,7 @@ export const FooterNote = () => {
         </>
       )}
       <a
-        href={getTwentyWebsiteUrl(i18n.locale, 'privacy-policy')}
+        href={BRAND.privacyPolicyUrl}
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -109,7 +109,7 @@ export const FooterNote = () => {
       </a>
       <StyledSeparator>•</StyledSeparator>
       <a
-        href={getTwentyWebsiteUrl(i18n.locale, 'terms')}
+        href={BRAND.termsUrl}
         target="_blank"
         rel="noopener noreferrer"
       >

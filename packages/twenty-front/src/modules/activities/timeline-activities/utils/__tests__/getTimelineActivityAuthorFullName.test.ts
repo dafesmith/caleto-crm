@@ -1,3 +1,4 @@
+import { BRAND } from 'twenty-shared/constants';
 import { getTimelineActivityAuthorFullName } from '@/activities/timeline-activities/utils/getTimelineActivityAuthorFullName';
 import { FieldActorSource } from 'twenty-shared/types';
 
@@ -32,13 +33,13 @@ describe('getTimelineActivityAuthorFullName', () => {
     expect(result).toBe('Jane Smith');
   });
 
-  it('should return "Twenty" if the workspace member is not defined', () => {
+  it('should return the brand name if the workspace member is not defined', () => {
     const result = getTimelineActivityAuthorFullName({
       event: {},
       currentWorkspaceMember: CURRENT_WORKSPACE_MEMBER,
     });
 
-    expect(result).toBe('Twenty');
+    expect(result).toBe(BRAND.name);
   });
 
   it('should return the actor name when a workflow wrote the record', () => {
@@ -57,7 +58,7 @@ describe('getTimelineActivityAuthorFullName', () => {
     expect(result).toBe('Enrich new companies');
   });
 
-  it('should return "Twenty" for the default actor of older activities', () => {
+  it('should return the brand name for the default actor of older activities', () => {
     const result = getTimelineActivityAuthorFullName({
       event: {
         createdBy: {
@@ -70,6 +71,6 @@ describe('getTimelineActivityAuthorFullName', () => {
       currentWorkspaceMember: CURRENT_WORKSPACE_MEMBER,
     });
 
-    expect(result).toBe('Twenty');
+    expect(result).toBe(BRAND.name);
   });
 });

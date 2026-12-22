@@ -16,6 +16,7 @@ import {
 import svgr from 'vite-plugin-svgr';
 
 import { FRONT_COMPONENT_MCP_APP_RUNTIME_PATH } from 'twenty-shared/application';
+import { BRAND } from 'twenty-shared/constants';
 import { createWywProfilingPlugin } from 'twenty-shared/vite';
 
 import {
@@ -92,6 +93,66 @@ const frontComponentMcpAppRuntimePlugin = (): PluginOption => {
   };
 };
 
+const PWA_ICON_SIZES = [16, 32, 48, 64, 72, 96, 128, 144, 180, 192, 256, 512, 1024];
+const PWA_MASKABLE_ICON_SIZES = [512, 1024];
+
+const buildWebAppManifest = () =>
+  JSON.stringify(
+    {
+      short_name: BRAND.name,
+      name: BRAND.productName,
+      start_url: '.',
+      display: 'standalone',
+      theme_color: BRAND.colors.background,
+      background_color: BRAND.colors.background,
+      icons: [
+        ...PWA_ICON_SIZES.map((size) => ({
+          src: `images/icons/pwa/${size}.png`,
+          sizes: `${size}x${size}`,
+          type: 'image/png',
+        })),
+        ...PWA_MASKABLE_ICON_SIZES.map((size) => ({
+          src: `images/icons/pwa/${size}.png`,
+          sizes: `${size}x${size}`,
+          type: 'image/png',
+          purpose: 'maskable',
+        })),
+      ],
+    },
+    null,
+    2,
+  );
+
+const BRAND_HTML_PLACEHOLDERS: Record<string, string> = {
+  __BRAND_PRODUCT_NAME__: BRAND.productName,
+  __BRAND_DESCRIPTION__: BRAND.description,
+  __BRAND_BACKGROUND_COLOR__: BRAND.colors.background,
+  __BRAND_GOOGLE_FONTS_URL__: BRAND.fonts.googleFontsUrl,
+};
+
+// index.html and manifest.json are static files, so the brand is injected at build time
+const brandPlugin = (): PluginOption => ({
+  name: 'brand',
+  transformIndexHtml: (html) =>
+    Object.entries(BRAND_HTML_PLACEHOLDERS).reduce(
+      (result, [placeholder, value]) => result.replaceAll(placeholder, value),
+      html,
+    ),
+  configureServer: (server) => {
+    server.middlewares.use('/manifest.json', (_request, response) => {
+      response.setHeader('Content-Type', 'application/manifest+json');
+      response.end(buildWebAppManifest());
+    });
+  },
+  generateBundle() {
+    this.emitFile({
+      type: 'asset',
+      fileName: 'manifest.json',
+      source: buildWebAppManifest(),
+    });
+  },
+});
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, __dirname, '');
 
@@ -163,6 +224,7 @@ export default defineConfig(({ mode }) => {
       svgr(),
       emojibaseDataPlugin(),
       frontComponentMcpAppRuntimePlugin(),
+      brandPlugin(),
       lingui({
         configPath: path.resolve(__dirname, './lingui.config.ts'),
       }),

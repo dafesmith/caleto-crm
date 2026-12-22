@@ -16,6 +16,7 @@ import { TableHeader } from '@/ui/layout/table/components/TableHeader';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
 import { TooltipDelay } from '@/ui/layout/tooltip/constants/TooltipDelay';
 import { formatNumber } from '@/localization/utils/formatNumber';
+import { BRAND } from 'twenty-shared/constants';
 
 const GRID_TEMPLATE_COLUMNS = '1fr 1fr 1fr 1fr';
 const EMPTY_VALUE = '–';
@@ -106,7 +107,7 @@ export const SettingsAiModelTiersPreview = () => {
                       ? t`No model is available for this mode.`
                       : tier.isPinned
                         ? t`Manually selected for this mode.`
-                        : t`Automatically selected by Twenty for this mode.`
+                        : t`Automatically selected by ${BRAND.name} for this mode.`
                   }
                 >
                   <StyledMode tabIndex={0}>

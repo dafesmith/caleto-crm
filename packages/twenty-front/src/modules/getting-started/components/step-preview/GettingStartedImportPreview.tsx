@@ -15,6 +15,7 @@ import {
   IconUser,
 } from 'twenty-ui/icon';
 import { themeCssVariables, useTheme } from 'twenty-ui/theme';
+import { BRAND } from 'twenty-shared/constants';
 
 const PILL_HEIGHT = 26;
 const PILL_GAP = 12;
@@ -205,7 +206,7 @@ export const GettingStartedImportPreview = () => {
               src="/images/integrations/twenty-logo.svg"
               alt=""
             />
-            {t`Twenty fields`}
+            {t`${BRAND.name} fields`}
           </StyledSideHeader>
           {TARGET_FIELDS.map((field) => (
             <StyledPill key={field.id} data-side="target">

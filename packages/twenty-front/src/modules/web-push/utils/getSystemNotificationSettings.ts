@@ -3,6 +3,7 @@ import { isDefined } from 'twenty-shared/utils';
 import { getUserDevice } from 'twenty-ui/utilities';
 
 import { type SystemNotificationSettings } from '@/web-push/types/SystemNotificationSettings';
+import { BRAND } from 'twenty-shared/constants';
 
 const MAC_NOTIFICATION_SETTINGS_URL =
   'x-apple.systempreferences:com.apple.preference.notifications';
@@ -39,7 +40,7 @@ const BROWSERS = doNotTranslate([
     userAgentToken: 'Safari/',
     name: 'Safari',
     macBundleId: undefined,
-    macSettingsEntryName: 'Twenty',
+    macSettingsEntryName: BRAND.productName,
   },
 ]);
 

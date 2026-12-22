@@ -32,6 +32,7 @@ import { SettingsAiSystemPromptsSection } from '~/pages/settings/ai/components/S
 import { SettingsAiWorkspaceInstructionsSection } from '~/pages/settings/ai/components/SettingsAiWorkspaceInstructionsSection';
 import { useSettingsAiModelsActions } from '~/pages/settings/ai/hooks/useSettingsAiModelsActions';
 import { useLingui } from '@lingui/react/macro';
+import { BRAND } from 'twenty-shared/constants';
 
 export const SettingsAiModelsTab = () => {
   const { t } = useLingui();
@@ -80,7 +81,7 @@ export const SettingsAiModelsTab = () => {
             <SettingsOptionCardContentSelect
               Icon={IconMessage}
               title={t`AI chat`}
-              description={t`Model used when you chat with Twenty`}
+              description={t`Model used when you chat with ${BRAND.name}`}
               divider
             >
               <Select
@@ -109,7 +110,7 @@ export const SettingsAiModelsTab = () => {
           <SettingsOptionCardContentSwitch
             Icon={IconWand}
             title={t`Choose automatically`}
-            description={t`Twenty fills each level with the best model that meets your requirements`}
+            description={t`${BRAND.name} fills each level with the best model that meets your requirements`}
             checked={isAutoModelSelectionEnabled}
             onChange={handleAutoModelSelectionToggle}
           />

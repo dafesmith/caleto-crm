@@ -39,6 +39,7 @@ import { truncateFullName } from 'src/engine/core-modules/user/utils/truncate-fu
 import { truncateWorkspaceDisplayName } from 'src/engine/core-modules/workspace/utils/truncate-workspace-display-name.util';
 import { WorkspaceEntity } from 'src/engine/core-modules/workspace/workspace.entity';
 import { WorkspaceMemberWorkspaceEntity } from 'src/modules/workspace-member/standard-objects/workspace-member.workspace-entity';
+import { BRAND } from 'twenty-shared/constants';
 
 const APPROVED_ACCESS_DOMAIN_TOKEN_EXPIRES_IN = '7d';
 
@@ -140,7 +141,7 @@ export class ApprovedAccessDomainService {
 
     await this.emailService.send({
       from: {
-        name: `${senderName.firstName} ${senderName.lastName} (via Twenty)`,
+        name: `${senderName.firstName} ${senderName.lastName} (via ${BRAND.productName})`,
         address: this.twentyConfigService.get('EMAIL_FROM_ADDRESS'),
       },
       to,

@@ -2,6 +2,7 @@ import { EmptyState } from '@/ui/feedback/empty-state/components/EmptyState';
 import { NavigationButton } from '@/ui/input/components/NavigationButton';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Suspense, lazy } from 'react';
+import { BRAND } from 'twenty-shared/constants';
 import { AppPath } from 'twenty-shared/types';
 
 const BackgroundMockPage = lazy(() =>
@@ -39,10 +40,11 @@ const StyledButtonContainer = styled.div`
 
 export const NotFound = () => {
   const { t } = useLingui();
+  const brandProductName = BRAND.productName;
 
   return (
     <>
-      <PageTitle title={t`Page Not Found | Twenty`} />
+      <PageTitle title={t`Page Not Found | ${brandProductName}`} />
       <StyledBackDrop>
         <ErrorState.Root>
           <AnimatedPlaceholder type="error404" />

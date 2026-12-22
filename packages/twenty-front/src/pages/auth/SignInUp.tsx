@@ -33,6 +33,7 @@ import { SignInUpTwoFactorAuthentication } from '@/auth/sign-in-up/components/in
 import { useWorkspaceFromInviteHash } from '@/auth/sign-in-up/hooks/useWorkspaceFromInviteHash';
 import { clientConfigApiStatusState } from '@/client-config/states/clientConfigApiStatusState';
 import { useLingui } from '@lingui/react/macro';
+import { BRAND } from 'twenty-shared/constants';
 import { useSearchParams } from 'react-router-dom';
 import { isDefined } from 'twenty-shared/utils';
 import { Loader } from 'twenty-ui/primitives/feedback';
@@ -126,7 +127,9 @@ export const SignInUp = () => {
     }
 
     if (isGlobalScope) {
-      return t`Welcome to Twenty`;
+      const brandProductName = BRAND.productName;
+
+      return t`Welcome to ${brandProductName}`;
     }
 
     const workspaceName = workspacePublicData?.displayName;

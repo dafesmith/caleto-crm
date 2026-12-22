@@ -6,6 +6,7 @@ import { SettingsCardSeparator } from '@/settings/components/SettingsCardSeparat
 import { BrowserNotificationPermissionCardContent } from '@/settings/experience/components/BrowserNotificationPermissionCardContent';
 import { InboxNotificationPreferences } from '@/settings/experience/components/InboxNotificationPreferences';
 import { InboxNotificationPreviewSwitch } from '@/settings/experience/components/InboxNotificationPreviewSwitch';
+import { BRAND } from 'twenty-shared/constants';
 
 export const SettingsExperienceNotificationsTab = () => {
   const { t } = useLingui();
@@ -15,7 +16,7 @@ export const SettingsExperienceNotificationsTab = () => {
       <Section.Root>
         <Section.Header
           title={t`Push notifications`}
-          description={t`Get push notifications on this device when you are not looking at Twenty`}
+          description={t`Get push notifications on this device when you are not looking at ${BRAND.name}`}
         />
         <Card.Root fullWidth>
           <BrowserNotificationPermissionCardContent />

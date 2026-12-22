@@ -2,6 +2,7 @@ import { type I18n } from '@lingui/core';
 import { Font, Head } from 'react-email';
 
 import { canvasTheme } from 'src/common-style';
+import { BRAND } from 'twenty-shared/constants';
 
 type BaseHeadProps = {
   i18n: I18n;
@@ -10,7 +11,7 @@ type BaseHeadProps = {
 export const BaseHead = ({ i18n }: BaseHeadProps) => {
   return (
     <Head>
-      <title>{i18n._('Twenty email')}</title>
+      <title>{i18n._('{brandName} email', { brandName: BRAND.name })}</title>
       <Font
         fontFamily={canvasTheme.font.family}
         fallbackFontFamily="sans-serif"

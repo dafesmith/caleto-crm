@@ -1,3 +1,4 @@
+import { BRAND } from 'twenty-shared/constants';
 import { getSystemNotificationSettings } from '@/web-push/utils/getSystemNotificationSettings';
 
 const MAC_CHROME_USER_AGENT =
@@ -62,7 +63,7 @@ describe('getSystemNotificationSettings', () => {
       {
         operatingSystem: 'mac',
         browserName: 'Safari',
-        settingsEntryName: 'Twenty',
+        settingsEntryName: BRAND.productName,
         url: MAC_NOTIFICATION_SETTINGS_URL,
       },
     ],

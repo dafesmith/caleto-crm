@@ -43,6 +43,7 @@ import { NotFound } from '~/pages/not-found/NotFound';
 import channelSetupCoverDark from '~/pages/settings/communications/assets/channel-setup-cover-dark.png';
 import channelSetupCoverLight from '~/pages/settings/communications/assets/channel-setup-cover-light.png';
 import { openUrlInNewTab } from '~/utils/openUrlInNewTab';
+import { BRAND } from 'twenty-shared/constants';
 
 const DELETE_EMAIL_GROUP_MODAL_ID = 'delete-email-group-channel-modal';
 
@@ -262,7 +263,7 @@ export const SettingsWorkspaceCommunicationGroupChannelDetail = () => {
           <Section.Root>
             <Section.Header
               title={t`Sending domain`}
-              description={t`Add these records at your DNS provider. Twenty checks them automatically.`}
+              description={t`Add these records at your DNS provider. ${BRAND.name} checks them automatically.`}
             />
             <StyledSendingDomainColumn>
               <StyledInputRow>

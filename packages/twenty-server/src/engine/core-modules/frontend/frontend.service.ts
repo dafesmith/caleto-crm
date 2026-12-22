@@ -25,6 +25,7 @@ import { WorkspaceNotFoundDefaultError } from 'src/engine/core-modules/workspace
 import { WorkspaceCacheService } from 'src/engine/workspace-cache/services/workspace-cache.service';
 import { getRequestBaseUrl } from 'src/utils/get-request-base-url.util';
 import { streamToBuffer } from 'src/utils/stream-to-buffer';
+import { BRAND } from 'twenty-shared/constants';
 
 const MAX_FRONTEND_HTML_SIZE_BYTES = 1024 * 1024;
 
@@ -231,7 +232,7 @@ export class FrontendService {
       response
         .status(503)
         .type('text')
-        .send('Unable to load Twenty. Please try again.');
+        .send(`Unable to load ${BRAND.productName}. Please try again.`);
     }
   }
 }

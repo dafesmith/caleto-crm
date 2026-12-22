@@ -32,6 +32,7 @@ import { ThrottlerException } from 'src/engine/core-modules/throttler/throttler.
 import { ThrottlerService } from 'src/engine/core-modules/throttler/throttler.service';
 import { TwentyConfigService } from 'src/engine/core-modules/twenty-config/twenty-config.service';
 import { UserEntity } from 'src/engine/core-modules/user/user.entity';
+import { BRAND } from 'twenty-shared/constants';
 
 type ResendEmailVerificationTokenParams = {
   email: string;
@@ -113,10 +114,11 @@ export class EmailVerificationService {
       plainText: true,
     });
 
+    const brandProductName = BRAND.productName;
     const emailVerificationMsg =
       verificationTrigger === EmailVerificationTrigger.EMAIL_UPDATE
         ? msg`Please confirm your updated email`
-        : msg`Welcome to Twenty: Please Confirm Your Email`;
+        : msg`Welcome to ${brandProductName}: Please Confirm Your Email`;
     const i18n = this.i18nService.getI18nInstance(locale);
     const subject = i18n._(emailVerificationMsg);
 

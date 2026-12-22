@@ -1,34 +1,29 @@
 <!doctype html>
-<html lang="en" translate="no" class="light">
+<html lang="en" translate="no" class="dark">
   <head>
     <meta charset="UTF-8" />
 
+    <link rel="icon" type="image/svg+xml" href="/images/brand/caleto-mark.svg" />
     <link
       rel="icon"
-      type="image/x-icon"
+      type="image/png"
       href="/images/icons/android/android-launchericon-48-48.png"
       data-rh="true"
     />
     <link rel="apple-touch-icon" href="/images/icons/pwa/180.png" />
     <link rel="manifest" href="/manifest.json" crossorigin="use-credentials" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="__BRAND_GOOGLE_FONTS_URL__" />
 
-    <meta name="theme-color" content="#000000" />
-    <meta name="description" content="A modern open-source CRM" />
-    <meta
-      property="og:image"
-      content="https://raw.githubusercontent.com/twentyhq/twenty/main/docs/static/img/social-card.png"
-    />
-    <meta property="og:description" content="A modern open-source CRM" />
-    <meta property="og:title" content="Twenty" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:image"
-      content="https://raw.githubusercontent.com/twentyhq/twenty/main/docs/static/img/social-card.png"
-    />
-
-    <meta name="twitter:description" content="A modern open-source CRM" />
-    <meta name="twitter:title" content="Twenty" />
-    <title>Twenty</title>
+    <meta name="theme-color" content="__BRAND_BACKGROUND_COLOR__" />
+    <meta name="description" content="__BRAND_DESCRIPTION__" />
+    <meta property="og:description" content="__BRAND_DESCRIPTION__" />
+    <meta property="og:title" content="__BRAND_PRODUCT_NAME__" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:description" content="__BRAND_DESCRIPTION__" />
+    <meta name="twitter:title" content="__BRAND_PRODUCT_NAME__" />
+    <title>__BRAND_PRODUCT_NAME__</title>
     <!-- BEGIN: Twenty Config -->
     <script id="twenty-env-config">
       window._env_ = {
@@ -62,25 +57,9 @@
       /* react-data-grid declares its layer when it loads; keep it below twenty-ui. */
       @layer rdg, twenty-ui;
 
-      :root {
-        /* THEME_DARK.background.secondary */
-        --theme-dark-background-secondary: #1b1b1b;
-        /* THEME_LIGHT.background.secondary */
-        --theme-light-background-secondary: #fcfcfc;
-      }
-
-      @media (prefers-color-scheme: dark) {
-        html,
-        body {
-          background-color: var(--theme-dark-background-secondary);
-        }
-      }
-
-      @media (prefers-color-scheme: light) {
-        html,
-        body {
-          background-color: var(--theme-light-background-secondary);
-        }
+      html,
+      body {
+        background-color: __BRAND_BACKGROUND_COLOR__;
       }
     </style>
   </head>

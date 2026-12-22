@@ -4,6 +4,7 @@ import { type TimelineActivity } from '@/activities/timeline-activities/types/Ti
 import { type CurrentWorkspaceMember } from '@/auth/states/currentWorkspaceMemberState';
 import { FieldActorSource } from 'twenty-shared/types';
 import { isDefined } from 'twenty-shared/utils';
+import { BRAND } from 'twenty-shared/constants';
 
 type TimelineActivityAuthor = {
   workspaceMember?: Pick<
@@ -35,5 +36,5 @@ export const getTimelineActivityAuthorFullName = ({
     return event.createdBy.name;
   }
 
-  return 'Twenty';
+  return BRAND.name;
 };

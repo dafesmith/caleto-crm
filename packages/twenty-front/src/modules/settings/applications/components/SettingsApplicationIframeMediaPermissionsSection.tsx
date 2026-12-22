@@ -16,6 +16,7 @@ import {
   FindOneApplicationDocument,
 } from '~/generated-metadata/graphql';
 import { useLingui } from '@lingui/react/macro';
+import { BRAND } from 'twenty-shared/constants';
 
 type SettingsApplicationIframeMediaPermissionsSectionProps = {
   applicationId: string;
@@ -117,7 +118,7 @@ export const SettingsApplicationIframeMediaPermissionsSection = ({
         )}
         {hasSavedChanges && (
           <>
-            <Text role="status">{t`Changes saved. Reload open Twenty tabs to apply the updated permissions. Reloading ends active calls and recordings.`}</Text>
+            <Text role="status">{t`Changes saved. Reload open ${BRAND.name} tabs to apply the updated permissions. Reloading ends active calls and recordings.`}</Text>
             <Button
               variant="outline"
               size="sm"

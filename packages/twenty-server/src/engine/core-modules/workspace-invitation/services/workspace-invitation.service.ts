@@ -7,7 +7,7 @@ import { msg } from '@lingui/core/macro';
 import { addMilliseconds } from 'date-fns';
 import ms from 'ms';
 import { SendInviteLinkEmail, renderEmail } from 'twenty-emails';
-import { PermissionFlagType } from 'twenty-shared/constants';
+import { BRAND, PermissionFlagType } from 'twenty-shared/constants';
 import { AppPath, FileFolder } from 'twenty-shared/types';
 import { isDefined } from 'twenty-shared/utils';
 import {
@@ -432,13 +432,14 @@ export class WorkspaceInvitationService {
           plainText: true,
         });
 
-        const joinTeamMsg = msg`Join your team on Twenty`;
+        const brandProductName = BRAND.productName;
+        const joinTeamMsg = msg`Join your team on ${brandProductName}`;
         const i18n = this.i18nService.getI18nInstance(sender.locale);
         const subject = i18n._(joinTeamMsg);
 
         await this.emailService.send({
           from: {
-            name: `${senderName.firstName} ${senderName.lastName} (via Twenty)`,
+            name: `${senderName.firstName} ${senderName.lastName} (via ${BRAND.productName})`,
             address: this.twentyConfigService.get('EMAIL_FROM_ADDRESS'),
           },
           to: invitation.value.email,

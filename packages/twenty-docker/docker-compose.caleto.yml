@@ -1,0 +1,22 @@
+# Caleto CRM: builds the rebranded image from this repo instead of pulling twentycrm/twenty.
+# Use together with docker-compose.yml:
+#   docker compose -f docker-compose.yml -f docker-compose.caleto.yml up -d --build
+services:
+  server:
+    image: caleto-crm:${CALETO_TAG:-local}
+    build:
+      context: ../..
+      dockerfile: packages/twenty-docker/twenty/Dockerfile
+    environment:
+      TELEMETRY_ENABLED: "false"
+      IS_MULTIWORKSPACE_ENABLED: ${IS_MULTIWORKSPACE_ENABLED:-false}
+      DEFAULT_SUBDOMAIN: ${DEFAULT_SUBDOMAIN:-app}
+      EMAIL_FROM_NAME: ${EMAIL_FROM_NAME:-Caleto CRM}
+
+  worker:
+    image: caleto-crm:${CALETO_TAG:-local}
+    environment:
+      TELEMETRY_ENABLED: "false"
+      IS_MULTIWORKSPACE_ENABLED: ${IS_MULTIWORKSPACE_ENABLED:-false}
+      DEFAULT_SUBDOMAIN: ${DEFAULT_SUBDOMAIN:-app}
+      EMAIL_FROM_NAME: ${EMAIL_FROM_NAME:-Caleto CRM}

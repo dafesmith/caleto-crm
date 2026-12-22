@@ -12,6 +12,7 @@ import { type ComponentProps } from 'react';
 import { isDefined, isNonEmptyArray } from 'twenty-shared/utils';
 import { type DialogPopupProps } from 'twenty-ui/primitives/surfaces';
 import { getAbsoluteImageUrl } from '~/utils/image/getAbsoluteImageUrl';
+import { BRAND } from 'twenty-shared/constants';
 
 type OnboardingInviteTeamSkipDialogAvatar = ComponentProps<
   typeof OnboardingSkipDialogAvatars
@@ -76,7 +77,7 @@ export const OnboardingInviteTeamSkipDialog = ({
               one: "Your invite isn't sent yet",
               other: "Your # invites aren't sent yet",
             })
-          : t`Twenty works better with your team`
+          : t`${BRAND.name} works better with your team`
       }
       description={
         hasInviteEmails ? undefined : t`All it takes is their email.`

@@ -28,6 +28,7 @@ import {
 } from '~/generated-metadata/graphql';
 import { IconGoogle, IconMicrosoft } from 'twenty-ui/icon';
 import { ImportContacts } from '~/pages/onboarding/ImportContacts';
+import { BRAND } from 'twenty-shared/constants';
 
 export const SyncEmails = () => {
   const { t } = useLingui();
@@ -152,7 +153,7 @@ export const SyncEmails = () => {
           />
         }
         title={t`Start with your whole network`}
-        description={t`Twenty adds the people you email and meet, and keeps them up to date without manual data entry.`}
+        description={t`${BRAND.name} adds the people you email and meet, and keeps them up to date without manual data entry.`}
         actions={providerActions}
         onSkip={() => void handleSkipConfirm()}
       />

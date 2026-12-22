@@ -1,4 +1,5 @@
 /* oxlint-disable twenty/no-hardcoded-colors */
+import { BRAND } from 'twenty-shared/constants';
 
 const grayScale = {
   gray100: '#000000',
@@ -23,7 +24,7 @@ const grayScale = {
 };
 
 const colors = {
-  blue40: '#5e90f2',
+  blue40: BRAND.colors.accent,
 };
 
 export const canvasTheme = {
@@ -54,7 +55,7 @@ export const canvasTheme = {
   },
   background: {
     colors: { highlight: grayScale.gray15 },
-    button: grayScale.gray60,
+    button: BRAND.colors.accent,
     transparent: {
       medium: 'rgba(0, 0, 0, 0.08)',
       light: 'rgba(0, 0, 0, 0.04)',

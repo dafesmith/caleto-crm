@@ -20,6 +20,7 @@ import { useSetAtomState } from '@/ui/utilities/state/jotai/hooks/useSetAtomStat
 import { browserNotificationPermissionState } from '@/web-push/states/browserNotificationPermissionState';
 import { type SystemNotificationSettings } from '@/web-push/types/SystemNotificationSettings';
 import { getSystemNotificationSettings } from '@/web-push/utils/getSystemNotificationSettings';
+import { BRAND } from 'twenty-shared/constants';
 
 const StyledHeaderTop = styled.div`
   display: flex;
@@ -114,9 +115,9 @@ export const BrowserNotificationSetupDialog = () => {
     SystemNotificationSettings['operatingSystem'],
     string
   > = {
-    mac: t`macOS can block notifications even when ${browserLabel} allows Twenty. Open Notifications, select ${settingsEntryLabel} and turn on Allow notifications. If Focus is on, turn it off. Then send a test.`,
-    windows: t`Windows can block ${browserLabel} even when Twenty is allowed. Open Notifications, turn on ${settingsEntryLabel} and turn off Do not disturb. Then send a test.`,
-    other: t`Your system can block ${browserLabel} even when Twenty is allowed. Allow notifications for ${browserLabel} in your system settings, then send a test.`,
+    mac: t`macOS can block notifications even when ${browserLabel} allows ${BRAND.name}. Open Notifications, select ${settingsEntryLabel} and turn on Allow notifications. If Focus is on, turn it off. Then send a test.`,
+    windows: t`Windows can block ${browserLabel} even when ${BRAND.name} is allowed. Open Notifications, turn on ${settingsEntryLabel} and turn off Do not disturb. Then send a test.`,
+    other: t`Your system can block ${browserLabel} even when ${BRAND.name} is allowed. Allow notifications for ${browserLabel} in your system settings, then send a test.`,
   };
 
   const titleByStep: Record<BrowserNotificationSetupStep, string> = {
@@ -132,7 +133,7 @@ export const BrowserNotificationSetupDialog = () => {
   };
 
   const descriptionByStep: Record<BrowserNotificationSetupStep, string> = {
-    allow: t`Your browser will ask to show notifications from Twenty. Choose Allow.`,
+    allow: t`Your browser will ask to show notifications from ${BRAND.name}. Choose Allow.`,
     'prompt-not-shown': t`Your browser closed the request or showed it as an icon in the address bar. Click that icon and choose Allow, then continue.`,
     confirm: t`We just sent one. It shows up in a corner of your screen.`,
     'system-settings':
