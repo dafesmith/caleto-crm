@@ -46,11 +46,11 @@ export const PresetSelection: Story = {
     const body = within(canvasElement.ownerDocument.body);
     const customize = canvas.getByRole('button', { name: 'Customize' });
 
-    expect(canvas.getByRole('radio', { name: 'Marcel' })).toBeChecked();
+    expect(canvas.getByRole('radio', { name: 'Caleto AI' })).toBeChecked();
     expect(customize).toHaveAttribute('aria-pressed', 'false');
     expect(
       canvas
-        .getByRole('radio', { name: 'Marcel' })
+        .getByRole('radio', { name: 'Caleto AI' })
         .querySelector('[data-size="40"]'),
     ).toHaveAttribute('data-activity', 'static');
     const hugo = canvas.getByRole('radio', { name: 'Hugo' });
@@ -159,11 +159,11 @@ export const CustomEditsAndReset: Story = {
 
     onChange.mockClear();
     await userEvent.click(
-      body.getByRole('button', { name: 'Reset to Marcel' }),
+      body.getByRole('button', { name: 'Reset to Caleto AI' }),
     );
     expect(onChange).toHaveBeenCalledOnce();
     expect(onChange).toHaveBeenCalledWith(DEFAULT_AI_CHAT_ASSISTANT_PROFILE);
-    expect(canvas.getByRole('radio', { name: 'Marcel' })).toBeChecked();
+    expect(canvas.getByRole('radio', { name: 'Caleto AI' })).toBeChecked();
     expect(customize).toHaveAttribute('aria-pressed', 'false');
   },
 };
@@ -172,7 +172,7 @@ export const KeyboardNavigation: Story = {
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     const body = within(canvasElement.ownerDocument.body);
-    const marcel = canvas.getByRole('radio', { name: 'Marcel' });
+    const marcel = canvas.getByRole('radio', { name: 'Caleto AI' });
     const customize = canvas.getByRole('button', { name: 'Customize' });
 
     marcel.focus();
@@ -280,7 +280,7 @@ export const SavingWhileOpen: Story = {
     expect(args.onChange).not.toHaveBeenCalled();
     await userEvent.keyboard('{Enter}');
     expect(args.onChange).toHaveBeenLastCalledWith({
-      displayName: 'Marcelx',
+      displayName: 'Caleto AIx',
     });
     expect(body.getByRole('dialog')).toBeVisible();
     expect(
@@ -319,7 +319,7 @@ export const SavingNameKeepsNavigationClick: Story = {
     await userEvent.click(body.getByRole('button', { name: /^Shape/ }));
 
     expect(args.onChange).toHaveBeenCalledOnce();
-    expect(args.onChange).toHaveBeenCalledWith({ displayName: 'Marcelx' });
+    expect(args.onChange).toHaveBeenCalledWith({ displayName: 'Caleto AIx' });
     const cloud = await body.findByRole('menuitemradio', { name: 'Cloud' });
     expect(cloud).toHaveAttribute('aria-disabled', 'true');
     await userEvent.click(cloud);
@@ -341,7 +341,7 @@ export const FailedChange: Story = {
     await userEvent.click(canvas.getByRole('radio', { name: 'Hugo' }));
     expect(args.onChange).toHaveBeenCalledOnce();
     expect(args.onChange).toHaveBeenLastCalledWith(HUGO_PROFILE);
-    expect(canvas.getByRole('radio', { name: 'Marcel' })).toBeChecked();
+    expect(canvas.getByRole('radio', { name: 'Caleto AI' })).toBeChecked();
     expect(canvas.getByRole('radio', { name: 'Hugo' })).not.toBeChecked();
 
     const body = within(canvasElement.ownerDocument.body);

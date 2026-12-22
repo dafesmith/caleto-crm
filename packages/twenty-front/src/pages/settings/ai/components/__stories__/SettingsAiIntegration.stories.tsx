@@ -207,7 +207,7 @@ export const AssistantProfileSaveAndRetry: Story = {
     expect(await canvas.findByRole('alert')).toHaveTextContent(
       'Failed to save assistant settings. Try again.',
     );
-    expect(canvas.getByRole('radio', { name: 'Marcel' })).toBeChecked();
+    expect(canvas.getByRole('radio', { name: 'Caleto AI' })).toBeChecked();
 
     fixture.pauseSave();
     await userEvent.click(hugo);
@@ -246,10 +246,10 @@ export const AssistantProfileSaveAndRetry: Story = {
     expect(canvas.getByText(/^Never keeps Nimbus out/)).toBeVisible();
 
     await userEvent.click(
-      body.getByRole('button', { name: 'Reset to Marcel' }),
+      body.getByRole('button', { name: 'Reset to Caleto AI' }),
     );
     await waitFor(() =>
-      expect(canvas.getByRole('radio', { name: 'Marcel' })).toBeChecked(),
+      expect(canvas.getByRole('radio', { name: 'Caleto AI' })).toBeChecked(),
     );
     expect(fixture.saveAssistantProfile).toHaveBeenLastCalledWith({
       aiChatAssistantProfile: DEFAULT_AI_CHAT_ASSISTANT_PROFILE,

@@ -145,7 +145,7 @@ describe('AiChatMessageReactions', () => {
     renderReactions();
 
     expect(
-      screen.getByRole('button', { name: '👍 by Marcel' }),
+      screen.getByRole('button', { name: '👍 by Caleto AI' }),
     ).toHaveAttribute('aria-pressed', 'false');
   });
   it('counts agents next to members and the assistant', () => {
@@ -173,7 +173,7 @@ describe('AiChatMessageReactions', () => {
 
     expect(
       screen.getByRole('button', {
-        name: '👍 by Tom Martin, 2 agents, Marcel',
+        name: '👍 by Tom Martin, 2 agents, Caleto AI',
       }),
     ).toHaveTextContent('👍4');
     expect(

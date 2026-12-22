@@ -23,7 +23,7 @@
           "^Bearer(?:\\s|$)",
           "^use (client|server)$",
           "^Aa$",
-          "^Marcel$",
+          "^Caleto AI$",
           "^(stdout|stderr|SOC2|GDPR|OIDC|SAML)$",
           "^Twenty$",
           "^Twenty-DPA-",

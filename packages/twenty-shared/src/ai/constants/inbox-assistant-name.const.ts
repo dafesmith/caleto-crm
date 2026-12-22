@@ -1,1 +1,1 @@
-export const INBOX_ASSISTANT_NAME = 'Marcel';
+export const INBOX_ASSISTANT_NAME = 'Caleto AI';
