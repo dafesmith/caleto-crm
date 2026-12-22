@@ -1,5 +1,8 @@
 import { type JSX, createContext } from 'react';
-import { isWorkspaceAccentColor } from 'twenty-shared/workspace';
+import {
+  DEFAULT_WORKSPACE_ACCENT_COLOR,
+  isWorkspaceAccentColor,
+} from 'twenty-shared/workspace';
 
 // Salesfarce: remove with the theme
 import { SalesfarceTheme } from '@/salesfarce/components/SalesfarceTheme';
@@ -62,8 +65,10 @@ export const BaseThemeProvider = ({ children }: BaseThemeProviderProps) => {
             ? 'dark'
             : 'light'
         }
+        // The default accent stays unset so the Caleto brand accent from getBrandThemeCss applies
         accentColor={
           isWorkspaceAccentColor(persistedWorkspaceAccentColor) &&
+          persistedWorkspaceAccentColor !== DEFAULT_WORKSPACE_ACCENT_COLOR &&
           !salesfarceIsActive
             ? persistedWorkspaceAccentColor
             : undefined

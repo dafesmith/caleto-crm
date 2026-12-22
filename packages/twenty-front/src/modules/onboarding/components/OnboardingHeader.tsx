@@ -1,3 +1,4 @@
+import { BRAND } from 'twenty-shared/constants';
 import { ONBOARDING_CONTENT_BLOCK_WIDTH } from '@/onboarding/constants/OnboardingContentBlockWidth';
 import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
@@ -56,10 +57,9 @@ const StyledRightSide = styled(StyledSide)`
 `;
 
 const StyledLogo = styled.div`
-  background-image: url('/images/integrations/twenty-logo.svg');
+  background-image: url('${BRAND.logoUrl}');
   background-size: cover;
   height: ${themeCssVariables.spacing[6]};
-  opacity: 0.4;
   width: ${themeCssVariables.spacing[6]};
 `;
 

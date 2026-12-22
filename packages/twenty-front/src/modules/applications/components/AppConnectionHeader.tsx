@@ -1,3 +1,4 @@
+import { BRAND } from 'twenty-shared/constants';
 import { styled } from '@linaria/react';
 import { useState } from 'react';
 import { isNonEmptyString } from '@sniptt/guards';
@@ -85,7 +86,7 @@ export const AppConnectionHeader = ({
   return (
     <StyledContainer>
       <StyledAppLogoTile>
-        <StyledAppLogo src={'/images/integrations/twenty-logo.svg'} alt="" />
+        <StyledAppLogo src={BRAND.logoUrl} alt="" />
         {isNonEmptyString(workspaceName) && (
           <StyledWorkspaceLogoContainer>
             <Avatar

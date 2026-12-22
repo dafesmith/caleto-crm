@@ -202,10 +202,7 @@ export const GettingStartedImportPreview = () => {
         </StyledWires>
         <StyledSide>
           <StyledSideHeader>
-            <StyledTwentyLogo
-              src="/images/integrations/twenty-logo.svg"
-              alt=""
-            />
+            <StyledTwentyLogo src={BRAND.logoUrl} alt="" />
             {t`${BRAND.name} fields`}
           </StyledSideHeader>
           {TARGET_FIELDS.map((field) => (

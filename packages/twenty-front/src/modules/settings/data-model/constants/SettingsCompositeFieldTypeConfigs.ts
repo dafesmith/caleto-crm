@@ -16,6 +16,7 @@ import { type CompositeFieldType } from '@/settings/data-model/types/CompositeFi
 import {
   COMPOSITE_FIELD_TYPE_SUB_FIELDS_NAMES,
   CurrencyCode,
+  BRAND,
 } from 'twenty-shared/constants';
 import { ConnectedAccountProvider } from 'twenty-shared/types';
 import {
@@ -30,6 +31,8 @@ import {
 } from 'twenty-ui/icon';
 import { FieldMetadataType } from '~/generated-metadata/graphql';
 import { doNotTranslate } from 'twenty-shared/i18n';
+
+const BRAND_DOMAIN = BRAND.websiteUrl.replace('https://', '');
 
 //TODO : isIncludedInUniqueConstraint refactor - https://github.com/twentyhq/core-team-issues/issues/1097
 
@@ -135,20 +138,20 @@ export const SETTINGS_COMPOSITE_FIELD_TYPE_CONFIGS = {
     ],
     exampleValues: doNotTranslate([
       {
-        primaryEmail: 'tim@twenty.com',
+        primaryEmail: `tim@${BRAND_DOMAIN}`,
         additionalEmails: [
-          'tim@twenty.com',
-          'timapple@twenty.com',
-          'johnappletim@twenty.com',
+          `tim@${BRAND_DOMAIN}`,
+          `timapple@${BRAND_DOMAIN}`,
+          `johnappletim@${BRAND_DOMAIN}`,
         ],
       },
       {
-        primaryEmail: 'jane@twenty.com',
-        additionalEmails: ['jane@twenty.com', 'jane.doe@twenty.com'],
+        primaryEmail: `jane@${BRAND_DOMAIN}`,
+        additionalEmails: [`jane@${BRAND_DOMAIN}`, `jane.doe@${BRAND_DOMAIN}`],
       },
       {
-        primaryEmail: 'john@twenty.com',
-        additionalEmails: ['john.doe@twenty.com'],
+        primaryEmail: `john@${BRAND_DOMAIN}`,
+        additionalEmails: [`john.doe@${BRAND_DOMAIN}`],
       },
     ]),
     category: 'Basic',
@@ -193,14 +196,14 @@ export const SETTINGS_COMPOSITE_FIELD_TYPE_CONFIGS = {
     ],
     exampleValues: doNotTranslate([
       {
-        primaryLinkUrl: 'twenty.com',
+        primaryLinkUrl: BRAND_DOMAIN,
         primaryLinkLabel: '',
-        secondaryLinks: [{ url: 'twenty.com', label: 'Twenty' }],
+        secondaryLinks: [{ url: BRAND_DOMAIN, label: BRAND.name }],
       },
       {
-        primaryLinkUrl: 'github.com/twentyhq/twenty',
-        primaryLinkLabel: 'Twenty Repo',
-        secondaryLinks: [{ url: 'twenty.com', label: '' }],
+        primaryLinkUrl: BRAND.sourceCodeUrl.replace('https://', ''),
+        primaryLinkLabel: `${BRAND.productName} source`,
+        secondaryLinks: [{ url: BRAND_DOMAIN, label: '' }],
       },
       {
         primaryLinkUrl: 'react.dev',

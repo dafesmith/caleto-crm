@@ -69,11 +69,7 @@ export const FooterNote = () => {
       <StyledCopyContainer>
         <Trans>
           By using {brandName}, you agree to the{' '}
-          <a
-            href={BRAND.termsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a href={BRAND.termsUrl} target="_blank" rel="noopener noreferrer">
             Terms of Service
           </a>{' '}
           and{' '}
@@ -108,11 +104,7 @@ export const FooterNote = () => {
         <Trans>Privacy Policy</Trans>
       </a>
       <StyledSeparator>•</StyledSeparator>
-      <a
-        href={BRAND.termsUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+      <a href={BRAND.termsUrl} target="_blank" rel="noopener noreferrer">
         <Trans>Terms of Service</Trans>
       </a>
     </StyledLinksContainer>

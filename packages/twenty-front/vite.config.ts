@@ -93,7 +93,9 @@ const frontComponentMcpAppRuntimePlugin = (): PluginOption => {
   };
 };
 
-const PWA_ICON_SIZES = [16, 32, 48, 64, 72, 96, 128, 144, 180, 192, 256, 512, 1024];
+const PWA_ICON_SIZES = [
+  16, 32, 48, 64, 72, 96, 128, 144, 180, 192, 256, 512, 1024,
+];
 const PWA_MASKABLE_ICON_SIZES = [512, 1024];
 
 const buildWebAppManifest = () =>
@@ -133,11 +135,15 @@ const BRAND_HTML_PLACEHOLDERS: Record<string, string> = {
 // index.html and manifest.json are static files, so the brand is injected at build time
 const brandPlugin = (): PluginOption => ({
   name: 'brand',
-  transformIndexHtml: (html) =>
-    Object.entries(BRAND_HTML_PLACEHOLDERS).reduce(
-      (result, [placeholder, value]) => result.replaceAll(placeholder, value),
-      html,
-    ),
+  // Must run before Vite rewrites relative URLs, or the fonts placeholder gets the dev origin prefixed
+  transformIndexHtml: {
+    order: 'pre',
+    handler: (html) =>
+      Object.entries(BRAND_HTML_PLACEHOLDERS).reduce(
+        (result, [placeholder, value]) => result.replaceAll(placeholder, value),
+        html,
+      ),
+  },
   configureServer: (server) => {
     server.middlewares.use('/manifest.json', (_request, response) => {
       response.setHeader('Content-Type', 'application/manifest+json');

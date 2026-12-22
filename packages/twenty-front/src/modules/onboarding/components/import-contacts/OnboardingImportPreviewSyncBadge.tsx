@@ -1,3 +1,4 @@
+import { BRAND } from 'twenty-shared/constants';
 import { styled } from '@linaria/react';
 import { IconArrowRight, IconGoogle, IconMicrosoft } from 'twenty-ui/icon';
 import { themeCssVariables, useTheme } from 'twenty-ui/theme';
@@ -69,7 +70,7 @@ export const OnboardingImportPreviewSyncBadge = () => {
           color={themeCssVariables.font.color.tertiary}
         />
       </StyledArrow>
-      <StyledTwentyLogo src="/images/integrations/twenty-logo.svg" alt="" />
+      <StyledTwentyLogo src={BRAND.logoUrl} alt="" />
     </StyledBadge>
   );
 };

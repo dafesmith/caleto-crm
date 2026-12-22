@@ -12,7 +12,7 @@ export const MCP_SETUP = {
     value: 'Bearer <YOUR_API_KEY>',
   },
   server: {
-    name: 'twenty',
+    name: 'caleto-crm',
     displayName: BRAND.productName,
   },
   clientDocsUrls: {

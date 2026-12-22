@@ -43,7 +43,7 @@ describe('buildMcpConfig', () => {
   it('builds the remote MCP JSON config', () => {
     expect(JSON.parse(buildMcpConfig(mcpServerUrl))).toEqual({
       mcpServers: {
-        twenty: {
+        'caleto-crm': {
           url: mcpServerUrl,
           headers: {
             Authorization: 'Bearer <YOUR_API_KEY>',
@@ -99,7 +99,9 @@ describe('buildCursorInstallLink', () => {
     const link = buildCursorInstallLink(mcpServerUrl);
 
     expect(link.startsWith('https://cursor.com/en/install-mcp?')).toBe(true);
-    expect(new URLSearchParams(link.split('?')[1]).get('name')).toBe('twenty');
+    expect(new URLSearchParams(link.split('?')[1]).get('name')).toBe(
+      'caleto-crm',
+    );
     expect(decodeBase64JsonParam(link, 'config')).toEqual(
       buildRemoteMcpServerConfig(mcpServerUrl),
     );
@@ -115,7 +117,7 @@ describe('buildVsCodeInstallLink', () => {
     );
 
     expect(payload).toEqual({
-      name: 'twenty',
+      name: 'caleto-crm',
       type: 'http',
       url: mcpServerUrl,
       headers: {
@@ -132,7 +134,7 @@ describe('buildGooseInstallLink', () => {
 
     expect(link.startsWith('goose://extension?')).toBe(true);
     expect(params.get('type')).toBe('streamable_http');
-    expect(params.get('id')).toBe('twenty');
+    expect(params.get('id')).toBe('caleto-crm');
     expect(params.get('name')).toBe(BRAND.productName);
     expect(params.get('url')).toBe(mcpServerUrl);
     expect(params.get('header')).toBe('Authorization=Bearer <YOUR_API_KEY>');
@@ -162,7 +164,9 @@ describe('buildLmStudioInstallLink', () => {
     const link = buildLmStudioInstallLink(mcpServerUrl);
 
     expect(link.startsWith('lmstudio://add_mcp?')).toBe(true);
-    expect(new URLSearchParams(link.split('?')[1]).get('name')).toBe('twenty');
+    expect(new URLSearchParams(link.split('?')[1]).get('name')).toBe(
+      'caleto-crm',
+    );
     expect(decodeBase64JsonParam(link, 'config')).toEqual(
       buildRemoteMcpServerConfig(mcpServerUrl),
     );

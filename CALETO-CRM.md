@@ -18,7 +18,7 @@ Branch: `caleto-crm` on https://github.com/dafesmith/caleto-crm
 | Do we need the MCP? | **No.** Nice to have for staff who use Claude with the CRM. |
 | Do we need the SDK (apps)? | **No.** Only if we later build custom features inside the CRM. |
 | Do we need the API? | **Not to start.** A built-in workflow with a webhook trigger can take caleto.com form entries and Caleto Track events. Use the API later for two-way sync. |
-| Did it run on this Mac? | **No.** The disk was full (under 2 GB free, later about 300 MB). No screenshots were taken. See section 6. |
+| Did it run on this Mac? | **Yes**, run directly on the Mac (not Docker, which had stopped after the disk filled). Full flow tested; see section 6. |
 | Should we offer it to clients? | Worth a **small pilot** (Caleto plus 1 or 2 agencies). See section 9. |
 
 ---
@@ -147,20 +147,51 @@ Stop it with:
 docker compose -f docker-compose.yml -f docker-compose.caleto.yml down
 ```
 
+Without Docker (how it was tested): install Postgres and Redis with Homebrew, copy
+`packages/twenty-server/.env.example` and `packages/twenty-front/.env.example` to `.env` (never commit them), then
+`yarn install`, `npx nx build twenty-shared`, `npx nx database:init twenty-server`, and start
+`npx nx start twenty-server`, `npx nx run twenty-server:worker` and `npx nx start twenty-front`.
+
 Tip: building on a laptop is slow. A free GitHub Actions job on the public fork can build the image once and
 publish it, so a server only has to download it.
 
 ---
 
-## 6. Screenshots
+## 6. Test results (screenshots in `caleto-shots/`)
 
-Not taken. This Mac's disk was full during the work (under 2 GB free at the start, about 300 MB later), and
-building or even downloading Twenty needs several GB. Running it would have risked filling the disk and breaking
-the other apps running on this Mac. Free up about 20 GB (or use a 16 GB machine) and follow section 5;
-screenshots then go in `caleto-shots/`.
+Run directly on this Mac (Postgres, Redis, server, worker and web app), not in Docker: Docker Desktop had
+stopped after the disk filled and would not answer. The Docker setup in section 5 was not tested.
 
-Not yet checked in a running app: the look of the orange theme on every screen, and full type checks and tests
-(they need the project's dependencies installed). All changed code files passed a syntax check.
+| Step | Result |
+| --- | --- |
+| Welcome and sign-up screens (01, 02) | Pass. White, orange mark, "Welcome to Caleto CRM". |
+| Create workspace and profile (03, 04) | Pass, after fixing the grey Twenty logo on these screens. |
+| Invite a test agency user (05, 07) | Pass. Invite saved as pending. |
+| Add a company, a person, a deal (08 to 12) | Pass, after fixing example text that said twenty.com. |
+| Move the deal through the pipeline (13, 14) | Pass. New to Meeting from the deal panel; totals update. |
+| Add a task and a note (15, 16) | Pass. Both linked to the company and saved. |
+| Agency user accepts the invite (17, 18) | Pass. Signs up from the invite link and sees the shared data. |
+| Second agency, own workspace (19, 20) | Pass. |
+| Second workspace cannot see the first (21 to 23) | Pass. Its lists and search show none of Caleto Studio's records; opening one by its link gives "This page isn't available". The database keeps each workspace in its own schema. |
+| Phone size (24 to 26) | Pass, with one Twenty quirk: the small header buttons overlap for a moment while the page loads. |
+| AI settings page (27) | Pass, after renaming the MCP server from "twenty" to "caleto-crm". |
+| Google login | Not tested: it needs a Google client, which only the owner can create (section 10). With no Google settings the button is hidden and email and password work. |
+| AI chat | Not tested: the key could not be read in this session (section 12). |
+
+Fixed during testing:
+- Grey Twenty logo on the workspace, profile, import and app-connection screens: now the Caleto mark.
+- Blue focus colour after login: the default workspace colour now shows Caleto orange. Workspace admins can
+  still pick another colour in settings.
+- Manrope font did not load on the local web app: fixed.
+- Example text in the Domain, LinkedIn and Email fields said twenty.com: now caleto.com.
+- AI settings MCP config said "twenty": now "caleto-crm".
+
+Left as is:
+- The ChatGPT "official app" link on the AI settings page opens Twenty's own ChatGPT app. It is meant for
+  Twenty's cloud, so it is unlikely to work with crm.caleto.com. Hide it or ignore it.
+- The "Book a call" card in getting started still shows Twenty's logo, because that call is with Twenty's team.
+
+Tests: front typecheck and lint pass; the MCP config tests pass.
 
 ---
 
@@ -310,3 +341,4 @@ Anthropic console.
 
 Not tested live tonight: the key file could not be read in this session (the sandbox blocked reading it), so the
 AI calls were not run. Everything else (login, records, pipeline, isolation) was tested; see section 6.
+The Settings > AI page loads without a key.

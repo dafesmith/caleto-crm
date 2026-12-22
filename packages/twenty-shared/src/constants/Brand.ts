@@ -9,6 +9,7 @@ export const BRAND = {
   sourceCodeUrl: 'https://github.com/dafesmith/caleto-crm',
   termsUrl: 'https://caleto.com/terms',
   privacyPolicyUrl: 'https://caleto.com/privacy',
+  logoUrl: '/images/brand/caleto-mark.svg',
   emailFromName: 'Caleto CRM',
   // Emails need a public absolute URL for the logo; move it to caleto.com once hosted there.
   emailLogoUrl:

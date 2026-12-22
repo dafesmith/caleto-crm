@@ -1,12 +1,16 @@
 import { BRAND } from 'twenty-shared/constants';
+import { doNotTranslate } from 'twenty-shared/i18n';
 
-const BACKGROUND = 'var(--t-background-primary)';
+const BACKGROUND = doNotTranslate('var(--t-background-primary)');
 
 const mix = (color: string, percentage: number) =>
-  `color-mix(in srgb, ${color} ${percentage}%, ${BACKGROUND})`;
+  doNotTranslate(`color-mix(in srgb, ${color} ${percentage}%, ${BACKGROUND})`);
 
 const getAccentScale = (accentText: string) => {
   const { accent, accentHover } = BRAND.colors;
+  const translucentAccent = doNotTranslate(
+    `color-mix(in srgb, ${accent} 34%, transparent)`,
+  );
 
   return {
     '--t-accent-accent1': mix(accent, 6),
@@ -27,9 +31,9 @@ const getAccentScale = (accentText: string) => {
     '--t-accent-quaternary': mix(accent, 10),
     '--t-accent-accent3570': mix(accent, 75),
     '--t-accent-accent4060': mix(accent, 75),
-    '--t-accent-transparent': `color-mix(in srgb, ${accent} 34%, transparent)`,
+    '--t-accent-transparent': translucentAccent,
     '--t-border-color-blue': mix(accent, 55),
-    '--t-background-transparent-blue': `color-mix(in srgb, ${accent} 34%, transparent)`,
+    '--t-background-transparent-blue': translucentAccent,
   };
 };
 
@@ -40,7 +44,7 @@ const toDeclarations = (variables: Record<string, string>) =>
 
 // Unlayered rules beat twenty-ui's @layer tokens, so the brand wins without touching generated theme files
 export const getBrandThemeCss = () => {
-  const fontFamily = `'${BRAND.fonts.body}', sans-serif`;
+  const fontFamily = doNotTranslate(`'${BRAND.fonts.body}', sans-serif`);
 
   const lightVariables = {
     ...getAccentScale(BRAND.colors.accentText),
@@ -53,8 +57,8 @@ export const getBrandThemeCss = () => {
   };
 
   return [
-    `.light { ${toDeclarations(lightVariables)} }`,
-    `.dark { ${toDeclarations(darkVariables)} }`,
-    `body { font-family: ${fontFamily}; }`,
+    doNotTranslate(`.light { ${toDeclarations(lightVariables)} }`),
+    doNotTranslate(`.dark { ${toDeclarations(darkVariables)} }`),
+    doNotTranslate(`body { font-family: ${fontFamily}; }`),
   ].join('\n');
 };

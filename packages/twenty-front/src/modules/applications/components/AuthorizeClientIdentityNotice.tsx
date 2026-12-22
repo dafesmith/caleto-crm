@@ -48,7 +48,9 @@ export const AuthorizeClientIdentityNotice = ({
             <IconCircleCheck aria-hidden="true" size={theme.icon.size.sm} />
           </StyledVerifiedIcon>
           <Text size="sm" color="secondary">
-            <Trans>Registered with {BRAND.name} as the official {appName}</Trans>
+            <Trans>
+              Registered with {BRAND.name} as the official {appName}
+            </Trans>
           </Text>
         </StyledVerifiedNotice>
       </Tooltip>
