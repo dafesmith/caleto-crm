@@ -1,0 +1,226 @@
+# Caleto CRM
+
+Caleto CRM is Twenty (twenty.com), the open-source CRM, with Caleto's name, logo and colours.
+It is based on Twenty, AGPLv3 (see `NOTICE` and `LICENSE`).
+
+Status: evaluation and local rebrand only. Nothing is deployed, nothing was bought.
+Branch: `caleto-crm` on https://github.com/dafesmith/caleto-crm
+
+---
+
+## 1. Short answers
+
+| Question | Answer |
+| --- | --- |
+| Can one install hold many agencies? | Yes, but only **5 workspaces** (5 agencies, or 4 plus Caleto) without Twenty's paid Organization key. |
+| Does each agency get its own login and data? | Yes. Each workspace has its own members, roles and data. |
+| Memory needed to run it? | 2 GB is the minimum. Plan **4 GB** for Caleto plus a few agencies, **8 GB** if many people sync email and calendars. Building the image needs a machine with **16 GB**. |
+| Do we need the MCP? | **No.** Nice to have for staff who use Claude with the CRM. |
+| Do we need the SDK (apps)? | **No.** Only if we later build custom features inside the CRM. |
+| Do we need the API? | **Not to start.** A built-in workflow with a webhook trigger can take caleto.com form entries and Caleto Track events. Use the API later for two-way sync. |
+| Did it run on this Mac? | **No.** The disk was full (under 2 GB free, later about 300 MB). No screenshots were taken. See section 6. |
+| Should we offer it to clients? | Worth a **small pilot** (Caleto plus 1 or 2 agencies). See section 9. |
+
+---
+
+## 2. What changed
+
+All brand values are in one file: **`packages/twenty-shared/src/constants/Brand.ts`**
+(name, product name, website, terms and privacy links, email sender name, email logo, colours, fonts, source-code link).
+Change a value there and rebuild; the web app, server and emails all read from it.
+
+| Area | Change |
+| --- | --- |
+| Name | Shows "Caleto" / "Caleto CRM": browser tab title, sign-in page ("Welcome to Caleto CRM"), 404 page, onboarding, notifications, import screen, AI settings, MCP settings, timeline author. |
+| Logo and favicon | New Caleto mark (orange tile with white play arrow, from the Caleto logo). All 125 app icons were redrawn at the same paths. SVG source: `packages/twenty-front/public/images/brand/caleto-mark.svg`. |
+| Web app manifest | Generated from the brand file at build time (`vite.config.ts`, `brandPlugin`). |
+| Colours | Dark by default. Accent `#FF4D18`, hover `#FF6A3D`, background `#0B0B0D`, cards `#141418`, from `caleto-campaigns.css`. Applied by `packages/twenty-front/src/modules/ui/theme/utils/getBrandThemeCss.ts`. Users can still switch to light mode; the accent stays orange. |
+| Fonts | Manrope for the app (Funnel Display is loaded for headings), from Google Fonts, as on caleto.com. |
+| Emails | Caleto logo, orange buttons and links, "Join your team on Caleto CRM", sender "Caleto CRM", footer links to caleto.com and the source code, line "Caleto CRM is based on Twenty (AGPLv3)". |
+| Links to twenty.com | Sign-in terms and privacy links go to caleto.com/terms and caleto.com/privacy. The default sidebar link goes to caleto.com. The default workspace logo no longer loads from Twenty's site. |
+| Licence | `LICENSE` and all copyright notices kept. New `NOTICE` file. |
+| Running | `packages/twenty-docker/docker-compose.caleto.yml` builds the Caleto image from this repo and turns telemetry off. |
+
+Things left as "Twenty" on purpose:
+- Text that is about Twenty the company: "reviewed by Twenty" (app marketplace), Twenty Cloud privacy, billing, partner codes, the legal DPA page. Saying "Caleto" there would be untrue.
+- The `X-Twenty-Webhook-*` header names, code names and the `twenty` CLI. Changing them would break integrations.
+- Links to Twenty's documentation (docs.twenty.com). Caleto has no docs of its own yet.
+- Translations: changed text shows in English in other languages until it is translated. A few untranslated spots in other languages may still say "Twenty".
+
+To check before going live: caleto.com/terms and caleto.com/privacy must exist, and the email logo should move to caleto.com (it now loads from the GitHub fork).
+
+---
+
+## 3. What is disabled, and the licence
+
+Twenty is mostly AGPLv3. About 980 files carry `/* @license Enterprise */` and fall under Twenty's commercial licence.
+We did **not** edit, enable or rebrand any of them. The features they provide:
+
+| Enterprise feature | Where in the code |
+| --- | --- |
+| Billing, subscriptions, Stripe, credits | `twenty-server/.../core-modules/billing`, `billing-webhook` (off: `IS_BILLING_ENABLED=false`) |
+| SSO (SAML / OIDC sign-in) | `core-modules/sso`, front `settings/security/components/sso` |
+| Row-level (record-level) permissions | `permissions/internal/rls`, `row-level-permission-predicate`, front `roles/.../rule-conditions` |
+| Record sharing, private records, access groups | `permissions/internal/record-share`, `private-record`, `access-group`, `related-record-path` |
+| Workflow and view sharing | `permissions/metadata-share` |
+| Validation rules | `metadata-modules/validation-rule` |
+| Audit logs | `core-modules/event-logs` |
+| Usage limits for members, API keys and apps | `core-modules/usage`, `usage-limit` |
+| Custom domains | `cloudflare`, `dns-manager`, front `SettingsCustomDomainPage` |
+| Email campaign sending domains | `core-modules/emailing-domain` |
+| Organization key checks | `core-modules/enterprise`: more than 5 workspaces, custom AI providers above 25 users |
+| Signing-key rotation | `core-modules/jwt` (part) |
+
+**Important licence finding (please read):**
+Some Enterprise files are part of Twenty's core, not add-ons. The main permission checks
+(`permissions/record-permissions-read.service.ts` and others) are Enterprise-licensed, and about 370 normal
+files use Enterprise code, including the app's main module and its database layer. So every Twenty install,
+including Twenty's own free Docker image, runs some Enterprise-licensed code. It cannot be cut out without
+rewriting Twenty.
+
+Twenty's own docs say self-hosting is free (the "Free (Self-Hosted)" plan). But the commercial licence text in
+`LICENSE` says Enterprise files "may only be used in production" with a subscription. Before offering this to
+clients, **get written confirmation from Twenty (contact@twenty.com) or a lawyer** that the free self-hosted plan
+covers us.
+
+AGPLv3 also means: if agencies use our modified version over the web, we must offer them our source code.
+The fork is public and the email footer links to it, which covers this.
+
+Other things off by default in production: code steps in workflows and the AI code interpreter
+(`LOGIC_FUNCTION_TYPE` and `CODE_INTERPRETER_TYPE` are `DISABLED`), and telemetry (turned off in our compose file).
+
+---
+
+## 4. What Twenty's docs say (notes from reading them)
+
+- **Self-hosting with Docker:** Docker Compose runs 4 containers: `server` (web app and API, port 3000),
+  `worker` (background jobs such as email sync), `db` (PostgreSQL 16) and `redis`. Set `SERVER_URL`,
+  `ENCRYPTION_KEY` (never lose it, or stored secrets are lost) and a strong `PG_DATABASE_PASSWORD`. Most other settings
+  are changed in the app: Settings → Admin Panel → Config. Backups are `pg_dump` from the db container.
+  Twenty recommends keeping the instance private (Tailscale, Cloudflare Tunnel or IP allowlists) and opening only
+  `/webhooks`, `/s` and `/emailing` to the internet. Upgrade quickly when a security fix ships.
+- **Workspaces and multi-workspace:** Default is one workspace per install; the first user becomes server admin
+  and sign-ups close. `IS_MULTIWORKSPACE_ENABLED=true` gives each workspace its own subdomain
+  (`agency1.crm.caleto.com`) and needs a wildcard DNS record. Only server admins can create workspaces by default.
+  Without an Organization key, at most 5 workspaces.
+- **Roles and permissions:** Built-in Admin and Member roles. Custom roles (free on self-hosted) control what each
+  role can see, edit, delete per object and per field, and which settings it can open. Roles can be given to
+  members, API keys and AI agents. Record-level rules are Enterprise.
+- **REST and GraphQL API:** Generated per workspace from its own objects, so custom objects get endpoints too.
+  Core API (`/rest`, `/graphql`) for records, Metadata API for objects and fields. Auth with an API key
+  (Settings → Developers) or OAuth. Limits: 100 requests per minute, 200 records per batch.
+- **Webhooks:** Twenty POSTs to your URL whenever any record is created, updated or deleted, signed with HMAC-SHA256.
+  This is for sending data **out**. To bring data **in**, use a workflow with a webhook trigger.
+- **Workflows:** No-code automations. Triggers: record created/updated/deleted, manual button, schedule, webhook
+  (a URL external tools can call), app event. Steps: create/update/find records, send email, HTTP request, code,
+  if/else, loop, AI agent, delay, form.
+- **Apps (extensibility):** TypeScript packages built with `twenty-sdk` and the `twenty` CLI. They can add objects,
+  fields, server logic, UI panels, AI skills and agents, views and menus. The SDK and CLI are MIT-licensed.
+- **MCP server:** Built in at `https://<crm-address>/mcp`. Lets Claude, ChatGPT, Cursor and others read and write CRM
+  data, with the same permissions as the user or API key. Login by OAuth or API key.
+- **OAuth:** For outside apps acting for a user (authorization code with PKCE) or server-to-server (client credentials).
+
+---
+
+## 5. How to run it
+
+You need Docker, and a machine with 16 GB of memory and about 20 GB of free disk to **build** the image
+(the web app build alone asks for 8 GB). After that, **running** needs 2 to 4 GB.
+
+```bash
+git clone -b caleto-crm https://github.com/dafesmith/caleto-crm.git
+cd caleto-crm/packages/twenty-docker
+cp .env.example .env
+```
+
+Edit `.env`: set `SERVER_URL=http://localhost:3000`, and fill `ENCRYPTION_KEY` (from `openssl rand -base64 32`)
+and `PG_DATABASE_PASSWORD` (from `openssl rand -hex 32`). Then:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.caleto.yml up -d --build
+```
+
+Open http://localhost:3000. The first person to sign up becomes the server admin.
+Stop it with:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.caleto.yml down
+```
+
+Tip: building on a laptop is slow. A free GitHub Actions job on the public fork can build the image once and
+publish it, so a server only has to download it.
+
+---
+
+## 6. Screenshots
+
+Not taken. This Mac's disk was full during the work (under 2 GB free at the start, about 300 MB later), and
+building or even downloading Twenty needs several GB. Running it would have risked filling the disk and breaking
+the other apps running on this Mac. Free up about 20 GB (or use a 16 GB machine) and follow section 5;
+screenshots then go in `caleto-shots/`.
+
+Not yet checked in a running app: the look of the orange theme on every screen, and full type checks and tests
+(they need the project's dependencies installed). All changed code files passed a syntax check.
+
+---
+
+## 7. Giving each client agency its own workspace and login
+
+**Option A, one install for several agencies (recommended to start):**
+1. In `.env` set `IS_MULTIWORKSPACE_ENABLED=true` and a domain such as `SERVER_URL=https://crm.caleto.com`.
+   Add a wildcard DNS record `*.crm.caleto.com` pointing to the server.
+2. Sign in at `app.crm.caleto.com` as the server admin (Caleto).
+3. Create a workspace per agency (e.g. `acme.crm.caleto.com`).
+4. In that workspace: Settings → Members → Invite. Invite the agency owner with the **Admin** role.
+   They invite their own team. Each person has their own login (email and password, or Google/Microsoft).
+5. Optional: Settings → Members → Invite → Approved Domains, so anyone with `@acme.com` can join.
+
+Each workspace has its own data, members, roles and settings. Agencies cannot see each other.
+Caleto, as server admin, can open the admin panel and impersonate users: tell agencies this.
+
+Limit: 5 workspaces per install without Twenty's paid Organization key. Do not try to remove this limit.
+
+**Option B, one install per agency:** no 5-workspace limit and full separation, but each install needs its own
+2 to 4 GB of memory, its own backups and its own upgrades. Costs more and is more work.
+
+---
+
+## 8. Do we need the MCP / SDK / API?
+
+**MCP: No.** The product works without it. It is a nice extra: Caleto staff (or agencies) could ask Claude
+"show me new leads this week". It is built in, so there is nothing to build; only turn it on if someone wants it.
+
+**SDK (apps): No.** Only needed to build custom screens or logic inside the CRM. Not needed for any current plan.
+
+**API: Not to start.**
+- **caleto.com contact form → CRM:** use a workflow with a **webhook trigger**. The CRM gives a URL; the
+  WordPress form plugin sends each entry to it; the workflow creates a Person and an Opportunity. No code.
+  Keep that URL secret (anyone with it can add records) and make only `/webhooks` public.
+- **Caleto Track (link tool) → CRM:** Caleto Track can send webhooks for clicks, leads and sales. Point them at a
+  CRM workflow webhook to log a lead or update a deal. No code.
+- **Later, yes:** use the REST API with an API key (limited to a role) if we want two-way sync, for example
+  Caleto Track looking up a contact in the CRM, or bulk imports.
+
+---
+
+## 9. Should we offer the CRM to clients?
+
+**Pros**
+- No per-user fees for agencies; a strong onboarding gift.
+- Fully in Caleto's brand, and it ties into Caleto Track and caleto.com.
+- Solid CRM: contacts, companies, deals pipeline, email and calendar sync, tasks, workflows, dashboards,
+  AI (with our own AI keys), API, MCP.
+- Data stays on servers Caleto controls.
+
+**Cons**
+- Caleto becomes the agencies' IT provider: uptime, backups, support questions, password resets.
+- Security upgrades are on us, sometimes same-day. A CRM holds sensitive client data.
+- Only 5 workspaces per install for free. More needs Twenty's paid key or more installs.
+- Licence question (section 3): get Twenty's confirmation before offering it commercially.
+- Legal: Caleto would process agencies' customer data, so we need a data processing agreement and privacy terms.
+- Server cost: about 4 to 8 GB of memory, plus backups and a domain.
+- Keeping up with Twenty: each new Twenty release has to be merged into the fork and rebuilt.
+- Some screens still say "Twenty" in non-English languages until translated.
+
+**Suggestion:** pilot with Caleto's own workspace plus 1 or 2 friendly agencies on one install, for 1 to 2 months.
+Decide after that, once the licence question is answered.
