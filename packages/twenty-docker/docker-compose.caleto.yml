@@ -20,6 +20,7 @@ services:
     build:
       context: ../..
       dockerfile: packages/twenty-docker/twenty/Dockerfile
+      target: twenty
     environment: *caleto-env
 
   worker:

@@ -164,6 +164,11 @@ stopped after the disk filled and would not answer. The Docker setup in section 
 base images (pulls hung while the Mac itself reached Docker Hub fine). Port 3000 on this Mac is also taken by
 another project, so a local Docker run here needs another port (for example `3200:3000`).
 
+Second try (next day): the image built, but it was the wrong one. The Dockerfile holds several images and,
+without naming one, Docker builds the last: an all-in-one demo image that ignores our database and fails at
+startup. Fixed: `docker-compose.caleto.yml` now builds `target: twenty`, the production server. The rebuild
+was not run because the build needs about 12 GB of free disk and this Mac had 11 GB.
+
 | Step | Result |
 | --- | --- |
 | Welcome and sign-up screens (01, 02) | Pass. White, orange mark, "Welcome to Caleto CRM". |
