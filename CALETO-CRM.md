@@ -160,7 +160,9 @@ publish it, so a server only has to download it.
 ## 6. Test results (screenshots in `caleto-shots/`)
 
 Run directly on this Mac (Postgres, Redis, server, worker and web app), not in Docker: Docker Desktop had
-stopped after the disk filled and would not answer. The Docker setup in section 5 was not tested.
+stopped after the disk filled and would not answer. The Docker setup in section 5 was not tested: after restarting Docker Desktop twice, it still could not download
+base images (pulls hung while the Mac itself reached Docker Hub fine). Port 3000 on this Mac is also taken by
+another project, so a local Docker run here needs another port (for example `3200:3000`).
 
 | Step | Result |
 | --- | --- |
