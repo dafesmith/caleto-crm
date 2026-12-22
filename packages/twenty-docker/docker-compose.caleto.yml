@@ -1,22 +1,27 @@
 # Caleto CRM: builds the rebranded image from this repo instead of pulling twentycrm/twenty.
 # Use together with docker-compose.yml:
 #   docker compose -f docker-compose.yml -f docker-compose.caleto.yml up -d --build
+x-caleto-env: &caleto-env
+  TELEMETRY_ENABLED: "false"
+  IS_MULTIWORKSPACE_ENABLED: ${IS_MULTIWORKSPACE_ENABLED:-false}
+  DEFAULT_SUBDOMAIN: ${DEFAULT_SUBDOMAIN:-app}
+  EMAIL_FROM_NAME: ${EMAIL_FROM_NAME:-Caleto CRM}
+  AUTH_PASSWORD_ENABLED: ${AUTH_PASSWORD_ENABLED:-true}
+  AUTH_GOOGLE_ENABLED: ${AUTH_GOOGLE_ENABLED:-false}
+  AUTH_GOOGLE_CLIENT_ID: ${AUTH_GOOGLE_CLIENT_ID:-}
+  AUTH_GOOGLE_CLIENT_SECRET: ${AUTH_GOOGLE_CLIENT_SECRET:-}
+  AUTH_GOOGLE_CALLBACK_URL: ${AUTH_GOOGLE_CALLBACK_URL:-}
+  AUTH_GOOGLE_APIS_CALLBACK_URL: ${AUTH_GOOGLE_APIS_CALLBACK_URL:-}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+
 services:
   server:
     image: caleto-crm:${CALETO_TAG:-local}
     build:
       context: ../..
       dockerfile: packages/twenty-docker/twenty/Dockerfile
-    environment:
-      TELEMETRY_ENABLED: "false"
-      IS_MULTIWORKSPACE_ENABLED: ${IS_MULTIWORKSPACE_ENABLED:-false}
-      DEFAULT_SUBDOMAIN: ${DEFAULT_SUBDOMAIN:-app}
-      EMAIL_FROM_NAME: ${EMAIL_FROM_NAME:-Caleto CRM}
+    environment: *caleto-env
 
   worker:
     image: caleto-crm:${CALETO_TAG:-local}
-    environment:
-      TELEMETRY_ENABLED: "false"
-      IS_MULTIWORKSPACE_ENABLED: ${IS_MULTIWORKSPACE_ENABLED:-false}
-      DEFAULT_SUBDOMAIN: ${DEFAULT_SUBDOMAIN:-app}
-      EMAIL_FROM_NAME: ${EMAIL_FROM_NAME:-Caleto CRM}
+    environment: *caleto-env

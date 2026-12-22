@@ -15,13 +15,11 @@ export const BRAND = {
     'https://raw.githubusercontent.com/dafesmith/caleto-crm/caleto-crm/packages/twenty-front/public/images/icons/windows11/Square150x150Logo.scale-100.png',
   colors: {
     accent: '#FF4D18',
-    accentHover: '#FF6A3D',
-    accentText: '#FF8A66',
-    background: '#0B0B0D',
-    surface: '#141418',
-    surfaceRaised: '#17171B',
-    muted: '#A3A3AD',
-    text: '#FFFFFF',
+    accentHover: '#E8440F',
+    accentText: '#D93A0B',
+    accentTextOnDark: '#FF8A66',
+    background: '#FFFFFF',
+    text: '#0B0B0D',
   },
   fonts: {
     body: 'Manrope',

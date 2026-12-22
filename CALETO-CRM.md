@@ -34,7 +34,7 @@ Change a value there and rebuild; the web app, server and emails all read from i
 | Name | Shows "Caleto" / "Caleto CRM": browser tab title, sign-in page ("Welcome to Caleto CRM"), 404 page, onboarding, notifications, import screen, AI settings, MCP settings, timeline author. |
 | Logo and favicon | New Caleto mark (orange tile with white play arrow, from the Caleto logo). All 125 app icons were redrawn at the same paths. SVG source: `packages/twenty-front/public/images/brand/caleto-mark.svg`. |
 | Web app manifest | Generated from the brand file at build time (`vite.config.ts`, `brandPlugin`). |
-| Colours | Dark by default. Accent `#FF4D18`, hover `#FF6A3D`, background `#0B0B0D`, cards `#141418`, from `caleto-campaigns.css`. Applied by `packages/twenty-front/src/modules/ui/theme/utils/getBrandThemeCss.ts`. Users can still switch to light mode; the accent stays orange. |
+| Colours | White and clean by default (light mode). Caleto orange `#FF4D18` only as the accent: buttons, links, selected items, logo. Hover `#E8440F`, orange text `#D93A0B` (darker so it reads on white). Applied by `packages/twenty-front/src/modules/ui/theme/utils/getBrandThemeCss.ts`. Users can still switch to dark mode in their settings; the accent stays orange. |
 | Fonts | Manrope for the app (Funnel Display is loaded for headings), from Google Fonts, as on caleto.com. |
 | Emails | Caleto logo, orange buttons and links, "Join your team on Caleto CRM", sender "Caleto CRM", footer links to caleto.com and the source code, line "Caleto CRM is based on Twenty (AGPLv3)". |
 | Links to twenty.com | Sign-in terms and privacy links go to caleto.com/terms and caleto.com/privacy. The default sidebar link goes to caleto.com. The default workspace logo no longer loads from Twenty's site. |
@@ -224,3 +224,89 @@ Limit: 5 workspaces per install without Twenty's paid Organization key. Do not t
 
 **Suggestion:** pilot with Caleto's own workspace plus 1 or 2 friendly agencies on one install, for 1 to 2 months.
 Decide after that, once the licence question is answered.
+
+---
+
+## 10. Turn on Google login
+
+**Licence: free.** "Sign in with Google" (Gmail and Google Workspace accounts) is in Twenty's normal AGPL code
+(`auth/strategies/google.auth.strategy.ts`, no Enterprise header). Email and password login is also free and on by
+default, so it stays as the backup.
+**SAML and generic OIDC SSO (Okta, Entra ID, Keycloak, Cognito and so on) are Enterprise-only**
+(`oidc.auth.strategy.ts`, `saml.auth.strategy.ts`). They are not enabled.
+
+Who can sign in with Google: anyone with a Google account can create a *user*, but they only get into a workspace if
+they were invited, or their email domain is on that workspace's approved list. Agencies cannot see each other.
+
+**Steps (one time, about 15 minutes, done by the owner in Google Cloud):**
+1. Go to https://console.cloud.google.com and create a project called "Caleto" (free).
+2. APIs & Services → OAuth consent screen: type **External**, app name "Caleto", support email, logo, links to
+   caleto.com, caleto.com/privacy and caleto.com/terms. Scopes: only `email`, `profile`, `openid`.
+   With only these scopes Google needs no security review. Publish the app (until then only "test users" can log in).
+3. APIs & Services → Credentials → Create credentials → OAuth client ID → **Web application**.
+4. Authorized redirect URIs:
+   - `https://crm.caleto.com/auth/google/redirect` (login)
+   - `https://crm.caleto.com/auth/google-apis/get-access-token` (only if Gmail/Calendar sync is turned on later)
+   - for local testing: `http://localhost:3000/auth/google/redirect`
+5. Copy the Client ID and Client secret. Never put them in git or in chat.
+6. On the server, add to the `.env` file next to `docker-compose.yml` (not in the repo):
+   ```
+   AUTH_GOOGLE_ENABLED=true
+   AUTH_GOOGLE_CLIENT_ID=<client id>
+   AUTH_GOOGLE_CLIENT_SECRET=<client secret>
+   AUTH_GOOGLE_CALLBACK_URL=https://crm.caleto.com/auth/google/redirect
+   AUTH_GOOGLE_APIS_CALLBACK_URL=https://crm.caleto.com/auth/google-apis/get-access-token
+   AUTH_PASSWORD_ENABLED=true
+   ```
+   `docker-compose.caleto.yml` passes these through from `.env`. Restart: `docker compose ... up -d`.
+7. In each workspace: Settings → Security → keep "Google" and "Password" on.
+
+With multi-workspace mode the login page is `https://app.crm.caleto.com`; Google always calls back to
+`crm.caleto.com`, then Twenty sends the person to their own workspace subdomain. So one redirect URI covers every agency.
+
+Gmail and Calendar sync need extra Google scopes that are "restricted"; for public use Google then requires a paid
+yearly security assessment. Keep sync off at first, or use a separate OAuth client for it later.
+
+**AWS Cognito instead?** Not with stock Twenty. Twenty can only talk to a provider like Cognito through its
+OIDC SSO, which is Enterprise. Cognito would be an option only if we wrote our own small OIDC login in the AGPL code
+(possible, but it is custom code we must maintain) or bought Twenty's Organization plan.
+
+---
+
+## 11. One login for both tools (Caleto CRM and Caleto Track)
+
+Goal: one login for both the CRM and Caleto Track (Dub). Findings:
+
+| Option | Works with CRM (free)? | Works with Track? | Notes |
+| --- | --- | --- | --- |
+| **A. Same Google login in both** (one Google OAuth client, both tools' redirect URIs on it) | Yes | Yes (Dub uses NextAuth Google, callback `https://track.caleto.com/api/auth/callback/google`) | Same Google/Workspace account opens both. If the person is already signed in to Google, each tool is one click. |
+| B. Shared identity provider (Keycloak, Authentik, AWS Cognito) over OIDC | **No**: OIDC SSO is Enterprise in Twenty | Yes, with small changes in Dub | Would need Twenty's paid plan, or our own OIDC code in the CRM. |
+| C. Microsoft login in both | Yes (`AUTH_MICROSOFT_*`, free) | Not built in Dub | Only if agencies use Microsoft 365. |
+
+Conflicts and limits of option A:
+- It is the **same login**, not a shared session: each tool still has its own session and its own user record.
+  Signing out of one does not sign out of the other.
+- Each person must be invited (or allowed by email domain) in **each** tool. Removing someone means removing them in both.
+- Email and password accounts stay separate in each tool (two passwords). Push everyone to Google login.
+- One OAuth client for both is fine; keep only `email`, `profile`, `openid` on it so no Google security review is needed.
+
+**Recommendation:** option A now (Google login for both, email/password as backup), and invite agencies into both
+tools at onboarding. Revisit a shared identity provider only if Caleto buys Twenty's Organization plan, or if we
+later decide to write and maintain our own OIDC login. Not finished tonight: the Google client itself has to be created
+by the owner (we do not touch Google accounts), and Track's side is in the caleto-track work.
+
+---
+
+## 12. AI features
+
+**Licence: free.** Twenty's AI (the AI chat agent, AI steps in workflows, AI fields) is in the AGPL code
+(`engine/metadata-modules/ai`, no Enterprise files). Only *custom* AI providers above 25 users need the
+Enterprise key; the built-in Anthropic provider does not.
+
+Turn on: add `ANTHROPIC_API_KEY=<key>` to the server `.env` (never in git), restart, then
+Settings → Admin Panel → AI to pick default models. Each workspace's members can then use the AI chat and add
+"AI agent" steps to workflows. Cost goes to Caleto's Anthropic account, so set a monthly spend limit in the
+Anthropic console.
+
+Not tested live tonight: the key file could not be read in this session (the sandbox blocked reading it), so the
+AI calls were not run. Everything else (login, records, pipeline, isolation) was tested; see section 6.
