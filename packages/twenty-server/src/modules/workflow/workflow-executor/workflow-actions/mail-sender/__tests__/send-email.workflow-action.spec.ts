@@ -123,6 +123,15 @@ describe('SendEmailWorkflowAction', () => {
 
   const executedBody = () => mockSendEmailTool.execute.mock.calls[0][0].body;
 
+  it('tells the email tool which workflow run is sending', async () => {
+    await executeWithBody(undefined);
+
+    expect(mockSendEmailTool.execute.mock.calls[0][1]).toMatchObject({
+      workspaceId: 'workspace-1',
+      workflowRunId: 'run-1',
+    });
+  });
+
   describe('email body handling', () => {
     it('should prepare TipTap JSON for the shared email compiler', async () => {
       const tipTapBody = JSON.stringify({
