@@ -4,14 +4,14 @@ export const BRAND = {
   name: 'Caleto',
   productName: 'Caleto CRM',
   description: 'The CRM for Caleto client agencies',
-  websiteUrl: 'https://caleto.com',
+  websiteUrl: 'https://caleto.ai',
   // AGPLv3 section 13: users of the hosted app must be able to get the modified source.
   sourceCodeUrl: 'https://github.com/dafesmith/caleto-crm',
-  termsUrl: 'https://caleto.com/terms',
-  privacyPolicyUrl: 'https://caleto.com/privacy',
+  termsUrl: 'https://caleto.ai/terms/',
+  privacyPolicyUrl: 'https://caleto.ai/privacy/',
   logoUrl: '/images/brand/caleto-mark.svg',
   emailFromName: 'Caleto CRM',
-  // Emails need a public absolute URL for the logo; move it to caleto.com once hosted there.
+  // Emails need a public absolute URL for the logo; move it to caleto.ai once hosted there.
   emailLogoUrl:
     'https://raw.githubusercontent.com/dafesmith/caleto-crm/caleto-crm/packages/twenty-front/public/images/icons/windows11/Square150x150Logo.scale-100.png',
   colors: {

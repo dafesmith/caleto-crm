@@ -17,7 +17,7 @@ Branch: `caleto-crm` on https://github.com/dafesmith/caleto-crm
 | Memory needed to run it? | 2 GB is the minimum. Plan **4 GB** for Caleto plus a few agencies, **8 GB** if many people sync email and calendars. Building the image needs a machine with **16 GB**. |
 | Do we need the MCP? | **No.** Nice to have for staff who use Claude with the CRM. |
 | Do we need the SDK (apps)? | **No.** Only if we later build custom features inside the CRM. |
-| Do we need the API? | **Not to start.** A built-in workflow with a webhook trigger can take caleto.com form entries and Caleto Track events. Use the API later for two-way sync. |
+| Do we need the API? | **Not to start.** A built-in workflow with a webhook trigger can take caleto.ai form entries and Caleto Track events. Use the API later for two-way sync. |
 | Did it run on this Mac? | **Yes**, run directly on the Mac (not Docker, which had stopped after the disk filled). Full flow tested; see section 6. |
 | Should we offer it to clients? | Worth a **small pilot** (Caleto plus 1 or 2 agencies). See section 9. |
 
@@ -35,9 +35,9 @@ Change a value there and rebuild; the web app, server and emails all read from i
 | Logo and favicon | New Caleto mark (orange tile with white play arrow, from the Caleto logo). All 125 app icons were redrawn at the same paths. SVG source: `packages/twenty-front/public/images/brand/caleto-mark.svg`. |
 | Web app manifest | Generated from the brand file at build time (`vite.config.ts`, `brandPlugin`). |
 | Colours | White and clean by default (light mode). Caleto orange `#FF4D18` only as the accent: buttons, links, selected items, logo. Hover `#E8440F`, orange text `#D93A0B` (darker so it reads on white). Applied by `packages/twenty-front/src/modules/ui/theme/utils/getBrandThemeCss.ts`. Users can still switch to dark mode in their settings; the accent stays orange. |
-| Fonts | Manrope for the app (Funnel Display is loaded for headings), from Google Fonts, as on caleto.com. |
-| Emails | Caleto logo, orange buttons and links, "Join your team on Caleto CRM", sender "Caleto CRM", footer links to caleto.com and the source code, line "Caleto CRM is based on Twenty (AGPLv3)". |
-| Links to twenty.com | Sign-in terms and privacy links go to caleto.com/terms and caleto.com/privacy. The default sidebar link goes to caleto.com. The default workspace logo no longer loads from Twenty's site. |
+| Fonts | Manrope for the app (Funnel Display is loaded for headings), from Google Fonts, as on caleto.ai. |
+| Emails | Caleto logo, orange buttons and links, "Join your team on Caleto CRM", sender "Caleto CRM", footer links to caleto.ai and the source code, line "Caleto CRM is based on Twenty (AGPLv3)". |
+| Links to twenty.com | Sign-in terms and privacy links go to caleto.ai/terms and caleto.ai/privacy. The default sidebar link goes to caleto.ai. The default workspace logo no longer loads from Twenty's site. |
 | Licence | `LICENSE` and all copyright notices kept. New `NOTICE` file. |
 | Running | `packages/twenty-docker/docker-compose.caleto.yml` builds the Caleto image from this repo and turns telemetry off. |
 
@@ -47,7 +47,7 @@ Things left as "Twenty" on purpose:
 - Links to Twenty's documentation (docs.twenty.com). Caleto has no docs of its own yet.
 - Translations: changed text shows in English in other languages until it is translated. A few untranslated spots in other languages may still say "Twenty".
 
-To check before going live: caleto.com/terms and caleto.com/privacy must exist, and the email logo should move to caleto.com (it now loads from the GitHub fork).
+To check before going live: caleto.ai/terms and caleto.ai/privacy must exist, and the email logo should move to caleto.ai (it now loads from the GitHub fork).
 
 ---
 
@@ -101,7 +101,7 @@ Other things off by default in production: code steps in workflows and the AI co
   `/webhooks`, `/s` and `/emailing` to the internet. Upgrade quickly when a security fix ships.
 - **Workspaces and multi-workspace:** Default is one workspace per install; the first user becomes server admin
   and sign-ups close. `IS_MULTIWORKSPACE_ENABLED=true` gives each workspace its own subdomain
-  (`agency1.crm.caleto.com`) and needs a wildcard DNS record. Only server admins can create workspaces by default.
+  (`agency1.crm.caleto.ai`) and needs a wildcard DNS record. Only server admins can create workspaces by default.
   Without an Organization key, at most 5 workspaces.
 - **Roles and permissions:** Built-in Admin and Member roles. Custom roles (free on self-hosted) control what each
   role can see, edit, delete per object and per field, and which settings it can open. Roles can be given to
@@ -175,7 +175,7 @@ Screenshots in `caleto-shots/docker/`:
 | Step | Result |
 | --- | --- |
 | Welcome, sign-up, workspace "Caleto" (01 to 03) | Pass. Branded, white with orange. |
-| Company, person, deal (04 to 06) | Pass. Linked to each other; caleto.com example text. |
+| Company, person, deal (04 to 06) | Pass. Linked to each other; caleto.ai example text. |
 | Move deal New to Meeting (07) | Pass. Column totals update. |
 | Task and note on the deal (08, 09) | Pass. Saved and checked in the database. |
 | Agency user accepts invite (10, 11) | Pass. Joins "Caleto" and sees the pipeline. |
@@ -207,12 +207,12 @@ Fixed during testing:
 - Blue focus colour after login: the default workspace colour now shows Caleto orange. Workspace admins can
   still pick another colour in settings.
 - Manrope font did not load on the local web app: fixed.
-- Example text in the Domain, LinkedIn and Email fields said twenty.com: now caleto.com.
+- Example text in the Domain, LinkedIn and Email fields said twenty.com: now caleto.ai.
 - AI settings MCP config said "twenty": now "caleto-crm".
 
 Left as is:
 - The ChatGPT "official app" link on the AI settings page opens Twenty's own ChatGPT app. It is meant for
-  Twenty's cloud, so it is unlikely to work with crm.caleto.com. Hide it or ignore it.
+  Twenty's cloud, so it is unlikely to work with crm.caleto.ai. Hide it or ignore it.
 - The "Book a call" card in getting started still shows Twenty's logo, because that call is with Twenty's team.
 
 Tests: front typecheck and lint pass; the MCP config tests pass.
@@ -222,10 +222,10 @@ Tests: front typecheck and lint pass; the MCP config tests pass.
 ## 7. Giving each client agency its own workspace and login
 
 **Option A, one install for several agencies (recommended to start):**
-1. In `.env` set `IS_MULTIWORKSPACE_ENABLED=true` and a domain such as `SERVER_URL=https://crm.caleto.com`.
-   Add a wildcard DNS record `*.crm.caleto.com` pointing to the server.
-2. Sign in at `app.crm.caleto.com` as the server admin (Caleto).
-3. Create a workspace per agency (e.g. `acme.crm.caleto.com`).
+1. In `.env` set `IS_MULTIWORKSPACE_ENABLED=true` and a domain such as `SERVER_URL=https://crm.caleto.ai`.
+   Add a wildcard DNS record `*.crm.caleto.ai` pointing to the server.
+2. Sign in at `app.crm.caleto.ai` as the server admin (Caleto).
+3. Create a workspace per agency (e.g. `acme.crm.caleto.ai`).
 4. In that workspace: Settings → Members → Invite. Invite the agency owner with the **Admin** role.
    They invite their own team. Each person has their own login (email and password, or Google/Microsoft).
 5. Optional: Settings → Members → Invite → Approved Domains, so anyone with `@acme.com` can join.
@@ -248,7 +248,7 @@ Limit: 5 workspaces per install without Twenty's paid Organization key. Do not t
 **SDK (apps): No.** Only needed to build custom screens or logic inside the CRM. Not needed for any current plan.
 
 **API: Not to start.**
-- **caleto.com contact form → CRM:** use a workflow with a **webhook trigger**. The CRM gives a URL; the
+- **caleto.ai contact form → CRM:** use a workflow with a **webhook trigger**. The CRM gives a URL; the
   WordPress form plugin sends each entry to it; the workflow creates a Person and an Opportunity. No code.
   Keep that URL secret (anyone with it can add records) and make only `/webhooks` public.
 - **Caleto Track (link tool) → CRM:** Caleto Track can send webhooks for clicks, leads and sales. Point them at a
@@ -262,7 +262,7 @@ Limit: 5 workspaces per install without Twenty's paid Organization key. Do not t
 
 **Pros**
 - No per-user fees for agencies; a strong onboarding gift.
-- Fully in Caleto's brand, and it ties into Caleto Track and caleto.com.
+- Fully in Caleto's brand, and it ties into Caleto Track and caleto.ai.
 - Solid CRM: contacts, companies, deals pipeline, email and calendar sync, tasks, workflows, dashboards,
   AI (with our own AI keys), API, MCP.
 - Data stays on servers Caleto controls.
@@ -296,12 +296,12 @@ they were invited, or their email domain is on that workspace's approved list. A
 **Steps (one time, about 15 minutes, done by the owner in Google Cloud):**
 1. Go to https://console.cloud.google.com and create a project called "Caleto" (free).
 2. APIs & Services → OAuth consent screen: type **External**, app name "Caleto", support email, logo, links to
-   caleto.com, caleto.com/privacy and caleto.com/terms. Scopes: only `email`, `profile`, `openid`.
+   caleto.ai, caleto.ai/privacy and caleto.ai/terms. Scopes: only `email`, `profile`, `openid`.
    With only these scopes Google needs no security review. Publish the app (until then only "test users" can log in).
 3. APIs & Services → Credentials → Create credentials → OAuth client ID → **Web application**.
 4. Authorized redirect URIs:
-   - `https://crm.caleto.com/auth/google/redirect` (login)
-   - `https://crm.caleto.com/auth/google-apis/get-access-token` (only if Gmail/Calendar sync is turned on later)
+   - `https://crm.caleto.ai/auth/google/redirect` (login)
+   - `https://crm.caleto.ai/auth/google-apis/get-access-token` (only if Gmail/Calendar sync is turned on later)
    - for local testing: `http://localhost:3000/auth/google/redirect`
 5. Copy the Client ID and Client secret. Never put them in git or in chat.
 6. On the server, add to the `.env` file next to `docker-compose.yml` (not in the repo):
@@ -309,15 +309,15 @@ they were invited, or their email domain is on that workspace's approved list. A
    AUTH_GOOGLE_ENABLED=true
    AUTH_GOOGLE_CLIENT_ID=<client id>
    AUTH_GOOGLE_CLIENT_SECRET=<client secret>
-   AUTH_GOOGLE_CALLBACK_URL=https://crm.caleto.com/auth/google/redirect
-   AUTH_GOOGLE_APIS_CALLBACK_URL=https://crm.caleto.com/auth/google-apis/get-access-token
+   AUTH_GOOGLE_CALLBACK_URL=https://crm.caleto.ai/auth/google/redirect
+   AUTH_GOOGLE_APIS_CALLBACK_URL=https://crm.caleto.ai/auth/google-apis/get-access-token
    AUTH_PASSWORD_ENABLED=true
    ```
    `docker-compose.caleto.yml` passes these through from `.env`. Restart: `docker compose ... up -d`.
 7. In each workspace: Settings → Security → keep "Google" and "Password" on.
 
-With multi-workspace mode the login page is `https://app.crm.caleto.com`; Google always calls back to
-`crm.caleto.com`, then Twenty sends the person to their own workspace subdomain. So one redirect URI covers every agency.
+With multi-workspace mode the login page is `https://app.crm.caleto.ai`; Google always calls back to
+`crm.caleto.ai`, then Twenty sends the person to their own workspace subdomain. So one redirect URI covers every agency.
 
 Gmail and Calendar sync need extra Google scopes that are "restricted"; for public use Google then requires a paid
 yearly security assessment. Keep sync off at first, or use a separate OAuth client for it later.
@@ -334,7 +334,7 @@ Goal: one login for both the CRM and Caleto Track (Dub). Findings:
 
 | Option | Works with CRM (free)? | Works with Track? | Notes |
 | --- | --- | --- | --- |
-| **A. Same Google login in both** (one Google OAuth client, both tools' redirect URIs on it) | Yes | Yes (Dub uses NextAuth Google, callback `https://track.caleto.com/api/auth/callback/google`) | Same Google/Workspace account opens both. If the person is already signed in to Google, each tool is one click. |
+| **A. Same Google login in both** (one Google OAuth client, both tools' redirect URIs on it) | Yes | Yes (Dub uses NextAuth Google, callback `https://track.caleto.ai/api/auth/callback/google`) | Same Google/Workspace account opens both. If the person is already signed in to Google, each tool is one click. |
 | B. Shared identity provider (Keycloak, Authentik, AWS Cognito) over OIDC | **No**: OIDC SSO is Enterprise in Twenty | Yes, with small changes in Dub | Would need Twenty's paid plan, or our own OIDC code in the CRM. |
 | C. Microsoft login in both | Yes (`AUTH_MICROSOFT_*`, free) | Not built in Dub | Only if agencies use Microsoft 365. |
 
