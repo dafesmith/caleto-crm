@@ -661,6 +661,10 @@ export class SignInUpService {
   }): Promise<string | undefined> {
     let uploadedLogoFileId: string | undefined;
 
+    if (!this.twentyConfigService.get('ALLOW_REQUESTS_TO_TWENTY_ICONS')) {
+      return;
+    }
+
     try {
       const logoUrl = `${TWENTY_ICONS_BASE_URL}/${getDomainFromEmailOrThrow(email)}`;
       const logoFile =

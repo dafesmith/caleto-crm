@@ -44,6 +44,7 @@ import { type MessageWorkspaceEntity } from 'src/modules/messaging/common/standa
 import { type MessageAttachment } from 'src/modules/messaging/message-import-manager/types/message.type';
 import { StreamSizeExceededError } from 'src/utils/stream-size-exceeded-error';
 import { streamToBuffer } from 'src/utils/stream-to-buffer';
+import { isConnectedAccountUsableByCaller } from 'src/engine/metadata-modules/connected-account/utils/is-connected-account-usable-by-caller.util';
 
 type ParentThreadContext = {
   threadExternalId?: string;
@@ -363,7 +364,7 @@ export class EmailComposerService {
     context: ToolExecutionContext;
     operation: EmailOperation;
   }): Promise<EmailComposerResult> {
-    const { workspaceId, userWorkspaceId } = context;
+    const { workspaceId, userWorkspaceId, workflowRunId } = context;
     const { subject, body, files, inReplyTo, fromHandle } = parameters;
     let { connectedAccountId } = parameters;
 
@@ -389,6 +390,8 @@ export class EmailComposerService {
 
     const toRecipientsDisplay = recipients.to.join(', ');
 
+    const isCallerChosenAccount = isNonEmptyString(connectedAccountId);
+
     if (!connectedAccountId) {
       connectedAccountId = await this.getDefaultConnectedAccountIdOrThrow({
         workspaceId,
@@ -402,6 +405,19 @@ export class EmailComposerService {
       workspaceId,
       operation,
     });
+
+    // Workflows may send as another member by design; a user acting directly may only use accounts shared with them
+    if (
+      isCallerChosenAccount &&
+      isDefined(userWorkspaceId) &&
+      !isDefined(workflowRunId) &&
+      !isConnectedAccountUsableByCaller({ connectedAccount, userWorkspaceId })
+    ) {
+      throw new EmailToolException(
+        `No connected account found for id '${connectedAccountId}'`,
+        EmailToolExceptionCode.CONNECTED_ACCOUNT_NOT_FOUND,
+      );
+    }
 
     const messageChannel =
       connectedAccount.provider === ConnectedAccountProvider.EMAIL_GROUP

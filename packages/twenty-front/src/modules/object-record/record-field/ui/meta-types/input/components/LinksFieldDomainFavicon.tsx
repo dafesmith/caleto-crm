@@ -7,6 +7,8 @@ import {
 import { IconWorld } from 'twenty-ui/icon';
 import { Avatar } from 'twenty-ui/primitives/data-display';
 import { themeCssVariables, useTheme } from 'twenty-ui/theme';
+import { allowRequestsToTwentyIconsState } from '@/client-config/states/allowRequestsToTwentyIcons';
+import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 
 const StyledFaviconContainer = styled.span`
   align-items: center;
@@ -27,10 +29,14 @@ export const LinksFieldDomainFavicon = ({
   domain,
 }: LinksFieldDomainFaviconProps) => {
   const theme = useTheme();
+  const allowRequestsToTwentyIcons = useAtomStateValue(
+    allowRequestsToTwentyIconsState,
+  );
 
-  const faviconUrl = isValidDomain(domain)
-    ? getLogoUrlFromDomainName(normalizeDomain(domain))
-    : undefined;
+  const faviconUrl =
+    allowRequestsToTwentyIcons && isValidDomain(domain)
+      ? getLogoUrlFromDomainName(normalizeDomain(domain))
+      : undefined;
 
   return (
     <StyledFaviconContainer aria-hidden>
